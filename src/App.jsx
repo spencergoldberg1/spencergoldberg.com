@@ -2,7 +2,7 @@ import { BrowserRouter } from "react-router-dom";
 import {Contact, Profile, Achievement, Experience, Education, Hero, Navbar, Tech, Project, StarsCanvas, Content, Footer } from "./components";
 
 // Set this to true to show the "Coming Soon" page
-const showComingSoon = true;
+const showComingSoon = false;
 
 const App = () => {
 
