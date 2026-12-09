@@ -1,29 +1,5 @@
 type IconProps = { className?: string };
 
-/**
- * The mark: lowercase "sg" in the site typeface on a rounded green tile, with
- * the g in a lighter green. Mirrored in app/icon.svg for the favicon.
- */
-export function Mark({ className = "size-8" }: IconProps) {
-  return (
-    <svg aria-hidden viewBox="0 0 32 32" className={className}>
-      <rect width="32" height="32" rx="9" className="fill-accent" />
-      <text
-        x="16"
-        y="20.6"
-        textAnchor="middle"
-        fontSize="17"
-        fontWeight="700"
-        letterSpacing="-0.8"
-        style={{ fontFamily: "var(--font-sans)" }}
-      >
-        <tspan fill="#f7f3ec">s</tspan>
-        <tspan fill="#bfe0a8">g</tspan>
-      </text>
-    </svg>
-  );
-}
-
 export function LinkedInIcon({ className = "size-4" }: IconProps) {
   return (
     <svg aria-hidden viewBox="0 0 24 24" className={className} fill="currentColor">

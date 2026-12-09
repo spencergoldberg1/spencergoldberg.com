@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
-import { ChatIcon, GitHubIcon, LinkedInIcon, Mark } from "@/components/icons";
+import { ChatIcon, GitHubIcon, LinkedInIcon } from "@/components/icons";
 
 type Section = "home" | "work";
 
@@ -40,9 +40,8 @@ function Header({ active }: { active: Section }) {
   ];
   return (
     <header className="mx-auto flex w-full max-w-[72rem] items-center justify-between gap-4 px-5 pt-5 md:px-10 md:pt-7">
-      <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-        <Mark className="size-8" />
-        <span className="whitespace-nowrap">{site.name}</span>
+      <Link href="/" className="whitespace-nowrap text-lg font-semibold tracking-tight">
+        {site.name}
       </Link>
 
       <nav aria-label="Main" className="no-print hidden items-center gap-1 rounded-full bg-paper/50 p-1 text-sm md:flex">
@@ -107,8 +106,7 @@ export function Contact() {
       <div className="rounded-[1.5rem] bg-ink text-white md:rounded-[2.25rem]">
         <div className="mx-auto grid max-w-[72rem] gap-10 px-5 py-16 md:grid-cols-12 md:px-10 md:py-24">
           <div className="md:col-span-7">
-            <Mark className="size-10" />
-            <h2 className="mt-8 text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+            <h2 className="text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
               Have something that needs building?
             </h2>
           </div>
