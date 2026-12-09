@@ -9,43 +9,43 @@ export default function Home() {
   return (
     <>
       <Masthead active="home">
-        <div className="grid gap-10 md:grid-cols-12 md:items-end md:gap-x-8">
-          <div className={site.photo ? "md:col-span-5" : "md:col-span-7"}>
+        <div className="grid gap-x-8 gap-y-8 md:grid-cols-12 md:gap-y-10 lg:items-end">
+          <div className={`md:self-end ${site.photo ? "md:col-span-7 lg:col-span-5" : "md:col-span-7"}`}>
             <p className="text-sm text-muted">Hello, I&rsquo;m</p>
             <h1
               className={`settle mt-2 font-semibold leading-[0.92] tracking-[-0.045em] ${
-                site.photo ? "text-[clamp(3rem,6.4vw,5.25rem)]" : "text-[clamp(3rem,8vw,6.25rem)]"
+                site.photo ? "text-[clamp(3rem,8vw,5.25rem)] lg:text-[clamp(3rem,6.4vw,5.25rem)]" : "text-[clamp(3rem,8vw,6.25rem)]"
               }`}
             >
               {first}
               <br />
               {rest.join(" ")}
             </h1>
-            <div className="no-print mt-8 flex items-center gap-3">
+            <div className="no-print mt-6 flex items-center gap-3 md:mt-8">
               <span className="text-sm text-muted">Find me online</span>
               <SocialLinks />
             </div>
           </div>
 
           {site.photo && (
-            <div className="md:col-span-3">
-              <div className="mx-auto max-w-[16rem] overflow-hidden rounded-[1.5rem] bg-band-deep shadow-[0_24px_48px_-28px_rgba(20,32,27,0.45)] md:max-w-none">
+            <div className="order-first md:order-none md:col-span-5 md:row-span-2 md:self-center lg:col-span-3 lg:row-span-1 lg:self-end">
+              <div className="w-28 overflow-hidden rounded-[1.25rem] bg-band-deep shadow-[0_24px_48px_-28px_rgba(20,32,27,0.45)] md:ml-auto md:w-full md:max-w-[20rem] md:rounded-[1.5rem] lg:max-w-none">
                 <Image
                   src={site.photo.src}
                   alt={site.photo.alt}
                   placeholder="blur"
-              quality={90}
+                  quality={90}
                   priority
-                  sizes="(min-width: 1152px) 240px, (min-width: 768px) 22vw, 256px"
-                  className="aspect-[4/5] w-full object-cover"
+                  sizes="(min-width: 1152px) 240px, (min-width: 1024px) 22vw, (min-width: 768px) 320px, 112px"
+                  className="aspect-square w-full object-cover md:aspect-[4/5]"
                 />
               </div>
             </div>
           )}
 
-          <div className={`md:pb-2 ${site.photo ? "md:col-span-4" : "md:col-span-5"}`}>
-            <p className="text-lg font-semibold leading-snug tracking-tight md:text-xl">{site.statement}</p>
-            <p className="mt-3 leading-relaxed text-muted">{site.intro}</p>
+          <div className={`lg:pb-2 ${site.photo ? "md:col-span-7 lg:col-span-4" : "md:col-span-5"}`}>
+            <p className="max-w-[34ch] text-lg font-semibold leading-snug tracking-tight md:text-xl">{site.statement}</p>
+            <p className="mt-3 max-w-[48ch] leading-relaxed text-muted">{site.intro}</p>
             <a
               href="#work"
               className="no-print mt-6 inline-flex rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
@@ -78,7 +78,7 @@ export default function Home() {
                         alt={p.cover.alt}
                         style={{ objectPosition: p.cover.position }}
                         placeholder="blur"
-              quality={90}
+                        quality={90}
                         priority={i === 0}
                         sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 92vw"
                         className="aspect-[5/4] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"

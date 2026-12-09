@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                   alt={g.alt}
                         style={{ objectPosition: g.position }}
                   placeholder="blur"
-              quality={90}
+                  quality={90}
                   sizes={p.gallery.length > 1 ? "(min-width: 1152px) 524px, (min-width: 768px) 46vw, 92vw" : "(min-width: 1152px) 1072px, 92vw"}
                   className={`w-full object-cover ${p.gallery.length > 1 ? "aspect-[5/4]" : "aspect-[16/9]"}`}
                 />
