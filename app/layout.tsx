@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { site } from "@/content/site";
-import { Contact, Header } from "@/components/chrome";
+import { Contact } from "@/components/chrome";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -20,7 +20,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header />
         <main id="main" className="flex-1">
           {children}
         </main>

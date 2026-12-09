@@ -1,46 +1,78 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 
+type Section = "home" | "work";
+
 const initials = site.name
   .split(" ")
   .map((w) => w[0])
   .join("");
 
-export function Header() {
+function ChatIcon() {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-paper/85 backdrop-blur-md print:static">
-      <div className="mx-auto flex w-full max-w-[72rem] items-center justify-between gap-4 px-5 py-3.5 md:px-10">
-        <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label={`${site.name}, home`}>
-          <span
-            aria-hidden
-            className="grid size-9 shrink-0 place-items-center rounded-lg bg-ink text-[0.8rem] font-extrabold tracking-tight text-white"
-          >
-            {initials}
-          </span>
-          <span className="min-w-0 leading-tight">
-            <span className="block whitespace-nowrap font-bold tracking-tight">{site.name}</span>
-            <span className="block truncate text-sm text-muted">{site.title}</span>
-          </span>
-        </Link>
+    <svg aria-hidden viewBox="0 0 20 20" className="size-3.5" fill="currentColor">
+      <path d="M10 2.5c-4.4 0-8 2.9-8 6.6 0 2 1.1 3.8 2.8 5l-.6 3.4 3.6-2c.7.2 1.4.2 2.2.2 4.4 0 8-2.9 8-6.6S14.4 2.5 10 2.5Z" />
+    </svg>
+  );
+}
 
-        <nav aria-label="Main" className="no-print flex items-center gap-5 text-[0.95rem] text-muted md:gap-7">
-          <Link href="/#projects" className="hidden hover:text-ink sm:inline">
-            Projects
-          </Link>
-          {site.github && (
-            <a href={site.github} className="hidden hover:text-ink md:inline">
-              GitHub
-            </a>
-          )}
+function Header({ active }: { active: Section }) {
+  const nav = [
+    { label: "Home", href: "/", key: "home" },
+    { label: "Work", href: "/#work", key: "work" },
+    { label: "Contact", href: "/#contact", key: "contact" },
+  ];
+  return (
+    <header className="mx-auto flex w-full max-w-[72rem] items-center justify-between gap-4 px-5 pt-5 md:px-10 md:pt-7">
+      <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
+        <span aria-hidden className="grid size-7 place-items-center rounded-md bg-ink text-[0.68rem] font-bold text-white">
+          {initials}
+        </span>
+        <span className="whitespace-nowrap">{site.name}</span>
+      </Link>
+
+      <nav aria-label="Main" className="no-print hidden items-center gap-1 text-sm md:flex">
+        {nav.map((n) => (
           <Link
-            href="/#contact"
-            className="whitespace-nowrap rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-85"
+            key={n.key}
+            href={n.href}
+            aria-current={n.key === active ? "page" : undefined}
+            className={`rounded-full px-3.5 py-1.5 transition-colors ${
+              n.key === active ? "bg-paper font-medium text-ink shadow-sm" : "text-muted hover:text-ink"
+            }`}
           >
-            Get in touch
+            {n.label}
           </Link>
-        </nav>
-      </div>
+        ))}
+        {site.github && (
+          <a href={site.github} className="rounded-full px-3.5 py-1.5 text-muted transition-colors hover:text-ink">
+            GitHub
+          </a>
+        )}
+      </nav>
+
+      <Link
+        href="/#contact"
+        className="no-print inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-paper py-1.5 pl-4 pr-1.5 text-sm font-medium shadow-sm transition-shadow hover:shadow"
+      >
+        Let&rsquo;s talk
+        <span className="grid size-6 place-items-center rounded-full bg-ink text-white">
+          <ChatIcon />
+        </span>
+      </Link>
     </header>
+  );
+}
+
+/** The tinted band at the top of every page: header plus the page's own intro. */
+export function Masthead({ active, children }: { active: Section; children: React.ReactNode }) {
+  return (
+    <div className="px-2.5 pt-2.5 md:px-4 md:pt-4">
+      <div className="rounded-[1.5rem] bg-band md:rounded-[2.25rem]">
+        <Header active={active} />
+        <div className="mx-auto max-w-[72rem] px-5 pb-12 pt-12 md:px-10 md:pb-20 md:pt-20">{children}</div>
+      </div>
+    </div>
   );
 }
 
@@ -51,30 +83,34 @@ export function Contact() {
     { label: "Resume (PDF)", href: site.resume },
   ].filter((l) => l.href);
   return (
-    <footer id="contact" className="mt-32 scroll-mt-16 bg-ink text-white">
-      <div className="mx-auto max-w-[72rem] px-5 py-24 md:px-10">
-        <h2 className="max-w-[18ch] text-[clamp(2rem,4.6vw,3.6rem)] font-extrabold leading-[0.98] tracking-[-0.03em]">
-          Have something that needs building?
-        </h2>
-        <div className="mt-12 flex flex-wrap items-baseline gap-x-10 gap-y-3 text-lg">
-          {site.email && (
-            <a
-              href={`mailto:${site.email}`}
-              className="font-semibold underline decoration-white/40 underline-offset-8 hover:decoration-white"
-            >
-              {site.email}
-            </a>
-          )}
-          {links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              className="font-semibold underline decoration-white/40 underline-offset-8 hover:decoration-white"
-            >
-              {l.label}
-            </a>
-          ))}
-          <span className="text-white/60">{site.location}</span>
+    <footer id="contact" className="mt-24 scroll-mt-4 px-2.5 pb-2.5 md:mt-32 md:px-4 md:pb-4">
+      <div className="rounded-[1.5rem] bg-ink text-white md:rounded-[2.25rem]">
+        <div className="mx-auto grid max-w-[72rem] gap-10 px-5 py-16 md:grid-cols-12 md:px-10 md:py-24">
+          <h2 className="text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em] md:col-span-7">
+            Have something that needs building?
+          </h2>
+          <div className="flex flex-col gap-3 md:col-span-5 md:items-end md:justify-end">
+            {site.email && (
+              <a
+                href={`mailto:${site.email}`}
+                className="text-lg font-medium underline decoration-white/30 underline-offset-8 hover:decoration-white"
+              >
+                {site.email}
+              </a>
+            )}
+            <div className="flex flex-wrap gap-2">
+              {links.map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  className="rounded-full border border-white/20 px-4 py-2 text-sm font-medium transition-colors hover:bg-white hover:text-ink"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+            <p className="text-sm text-white/55">{site.location}</p>
+          </div>
         </div>
       </div>
     </footer>

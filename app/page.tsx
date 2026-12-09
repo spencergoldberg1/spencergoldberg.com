@@ -1,115 +1,109 @@
+import Image from "next/image";
 import Link from "next/link";
+import { Masthead } from "@/components/chrome";
 import { more, projects, site } from "@/content/site";
 
-function Tags({ items }: { items: string[] }) {
-  if (items.length === 0) return null;
-  return (
-    <ul aria-label="Technologies" className="flex flex-wrap gap-1.5">
-      {items.map((s) => (
-        <li key={s} className="rounded-md border border-line px-2 py-0.5 text-[0.8rem] font-medium text-muted">
-          {s}
-        </li>
-      ))}
-    </ul>
-  );
-}
+const [first, ...rest] = site.name.split(" ");
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-[72rem] px-5 md:px-10">
-      <section className="max-w-[50rem] pb-16 pt-14 md:pb-24 md:pt-24">
-        <p className="text-sm font-medium text-muted">{site.location}</p>
-        <h1 className="settle mt-4 text-[clamp(2.1rem,4.6vw,3.6rem)] font-extrabold leading-[1.04] tracking-[-0.035em]">
-          {site.statement}
-        </h1>
-        <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">
-          {site.intro}
-        </p>
-        <div className="no-print mt-9 flex flex-wrap gap-3">
-          <a
-            href="#projects"
-            className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-85"
-          >
-            View projects
-          </a>
-          {site.github && (
+    <>
+      <Masthead active="home">
+        <div className="grid gap-10 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <p className="text-sm text-muted">Hello, I&rsquo;m</p>
+            <h1 className="settle mt-2 text-[clamp(3rem,8vw,6.25rem)] font-semibold leading-[0.92] tracking-[-0.045em]">
+              {first}
+              <br />
+              {rest.join(" ")}
+            </h1>
+          </div>
+          <div className="md:col-span-5 md:pb-2">
+            <p className="text-lg font-semibold leading-snug tracking-tight md:text-xl">{site.statement}</p>
+            <p className="mt-3 leading-relaxed text-muted">{site.intro}</p>
             <a
-              href={site.github}
-              className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold transition-colors hover:border-ink"
+              href="#work"
+              className="no-print mt-6 inline-flex rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-85"
             >
-              GitHub
+              Explore work
             </a>
-          )}
+          </div>
         </div>
-      </section>
+      </Masthead>
 
-      <section id="projects" aria-labelledby="projects-h" className="scroll-mt-24">
-        <h2 id="projects-h" className="text-sm font-semibold uppercase tracking-[0.12em] text-muted">
-          Projects
-        </h2>
+      <div className="mx-auto max-w-[72rem] px-5 md:px-10">
+        <section id="work" aria-labelledby="work-h" className="scroll-mt-6 pt-16 md:pt-24">
+          <div className="flex items-end justify-between gap-6">
+            <h2 id="work-h" className="text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.035em]">
+              Work
+            </h2>
+            <p className="hidden max-w-[44ch] text-right text-sm leading-relaxed text-muted sm:block">
+              Selected apps and websites I have worked on.
+            </p>
+          </div>
 
-        <ul className="mt-6 grid gap-5 md:grid-cols-2">
-          {projects.map((p) => (
-            <li key={p.slug}>
-              <Link
-                href={`/work/${p.slug}`}
-                className="group flex h-full flex-col rounded-2xl border border-line bg-paper p-7 transition-[border-color,box-shadow] hover:border-ink/30 hover:shadow-[0_12px_32px_-16px_rgba(16,26,51,0.25)] md:p-8"
-              >
-                <p className="text-sm text-muted">
-                  {p.client} · {p.platform}
-                </p>
-                <h3 className="mt-3 text-[1.75rem] font-extrabold leading-tight tracking-[-0.025em]">{p.name}</h3>
-                <p className="mt-3 text-lg leading-snug">{p.summary}</p>
-                <p className="mt-5 text-sm">
-                  <span className="text-muted">Role </span>
-                  <span className="font-semibold">{p.role}</span>
-                </p>
-                <div className="mt-auto flex items-end justify-between gap-4 pt-7">
-                  <Tags items={p.stack} />
-                  <span
-                    aria-hidden
-                    className="grid size-9 shrink-0 place-items-center rounded-full border border-line text-lg transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-white"
-                  >
-                    →
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {more.length > 0 && (
-        <section id="more" aria-labelledby="more-h" className="mt-20 scroll-mt-24 md:mt-28">
-          <h2 id="more-h" className="text-sm font-semibold uppercase tracking-[0.12em] text-muted">
-            Other projects
-          </h2>
-          <ul className="mt-6 border-t border-line">
-            {more.map((m) => (
-              <li key={m.name} className="grid gap-x-10 gap-y-2 border-b border-line py-7 md:grid-cols-12 md:items-baseline">
-                <div className="md:col-span-4">
-                  <h3 className="text-xl font-bold tracking-tight">
-                    {m.href ? (
-                      <a href={m.href} className="group inline-flex items-baseline gap-1.5">
-                        <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-ink">
-                          {m.name}
-                        </span>
-                        <span aria-hidden className="text-base text-muted">
-                          ↗
-                        </span>
-                      </a>
-                    ) : (
-                      m.name
-                    )}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted">{m.meta}</p>
-                </div>
-                <p className="max-w-[62ch] leading-relaxed text-muted md:col-span-8">{m.summary}</p>
+          <ul className="mt-8 grid gap-x-6 gap-y-12 md:mt-12 md:grid-cols-2 md:gap-x-8">
+            {projects.map((p, i) => (
+              <li key={p.slug}>
+                <Link href={`/work/${p.slug}`} className="group block">
+                  <div className="overflow-hidden rounded-[1.25rem] bg-panel">
+                    <Image
+                      src={p.cover.src}
+                      alt={p.cover.alt}
+                      placeholder="blur"
+                      priority={i === 0}
+                      sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 92vw"
+                      className="aspect-[5/4] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="mt-4 flex items-baseline justify-between gap-4">
+                    <h3 className="text-xl font-medium tracking-tight">{p.name}</h3>
+                    <p className="shrink-0 text-sm text-muted">{p.platform}</p>
+                  </div>
+                  <p className="mt-1 max-w-[52ch] text-muted">{p.summary}</p>
+                </Link>
               </li>
             ))}
           </ul>
         </section>
-      )}
-    </div>
+
+        {more.length > 0 && (
+          <section aria-labelledby="more-h" className="pt-20 md:pt-28">
+            <h2 id="more-h" className="text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-0.03em]">
+              More projects
+            </h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+              {more.map((m) => {
+                const body = (
+                  <>
+                    <div className="flex items-start justify-between gap-4">
+                      <h3 className="text-lg font-medium tracking-tight">{m.name}</h3>
+                      {m.href && (
+                        <span aria-hidden className="text-muted transition-colors group-hover:text-ink">
+                          ↗
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-sm text-muted">{m.meta}</p>
+                    <p className="mt-5 text-[0.95rem] leading-relaxed text-muted">{m.summary}</p>
+                  </>
+                );
+                return (
+                  <li key={m.name} className="rounded-[1.25rem] bg-band">
+                    {m.href ? (
+                      <a href={m.href} className="group block h-full p-6">
+                        {body}
+                      </a>
+                    ) : (
+                      <div className="h-full p-6">{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+      </div>
+    </>
   );
 }
