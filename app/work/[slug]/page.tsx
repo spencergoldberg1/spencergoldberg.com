@@ -5,6 +5,13 @@ import { notFound } from "next/navigation";
 import { Masthead } from "@/components/chrome";
 import { getProject, projects } from "@/content/site";
 
+/**
+ * Opt out of instant-navigation validation: the page needs the slug at the top
+ * to call notFound(), and doing that inside Suspense would turn real 404s into
+ * 200s. Both project pages are still prerendered by generateStaticParams.
+ */
+export const instant = false;
+
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
