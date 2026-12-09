@@ -165,7 +165,7 @@ export const projects: Project[] = [
       { label: "Perfecti Guest on the App Store", href: "https://apps.apple.com/us/app/perfecti-guest/id6462482435" },
       { label: "Perfecti Server on the App Store", href: "https://apps.apple.com/us/app/perfecti-server/id6466302265" },
     ],
-    team: "DevConex",
+    team: "DevConex Tech Solutions",
     profile: { label: "More on this project at devconex.com", href: "https://devconex.com/projects/perfecti" },
   },
   {
@@ -301,7 +301,7 @@ export const projects: Project[] = [
     ],
     outcome: "Live at jbhomewatch.com.",
     links: [{ label: "Visit jbhomewatch.com", href: "https://jbhomewatch.com" }],
-    team: "DevConex",
+    team: "DevConex Tech Solutions",
     profile: { label: "More on this project at devconex.com", href: "https://devconex.com/projects/jb-home-watch" },
   },
   {
@@ -312,7 +312,7 @@ export const projects: Project[] = [
     role: "Technical lead",
     platform: "iOS and Android",
     stack: [],
-    team: "DevConex",
+    team: "DevConex Tech Solutions",
     cover: {
       src: tpCover,
       alt: "Three TicketPlayground screens: event details with ticket booking, the home feed of nearby events, and a booking confirmation with a QR ticket",
