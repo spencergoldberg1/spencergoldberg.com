@@ -208,6 +208,28 @@ export const projects: Project[] = [
     outcome: "Coming soon on iOS and Android.",
     links: [{ label: "Visit ticketplayground.com", href: "https://ticketplayground.com" }],
   },
+  {
+    slug: "ecomscope",
+    name: "Ecomscope",
+    client: "Ecomscope",
+    summary: "A subscription platform that uses machine learning to match products across online retailers and spot Amazon resale opportunities",
+    role: "Founder and lead engineer",
+    platform: "Web",
+    stack: ["Next.js", "Node.js", "PostgreSQL", "Stripe", "Python", "PyTorch", "AWS S3"],
+    gallery: [],
+    problem:
+      "Finding products to resell on Amazon means checking the same item across many online stores to see where it is cheaper. Ecomscope did that matching automatically. It compared product images and text across retailers, found the listings that were the same item, and showed subscribers where the price gap made a resale worthwhile.",
+    work: [
+      "Built the full customer-facing application: sign-up, user profiles, the customer dashboard and settings.",
+      "Built the Stripe subscription model, including plans, checkout, upgrades and billing webhooks.",
+      "Built the backend API and the PostgreSQL database behind the dashboard.",
+      "Built the scrapers that collected product data from online retailers, and assembled the training data.",
+      "Trained the image and text matching models on dedicated hardware and took them to production, with trained models stored on AWS S3.",
+      "Deployed the web app on Firebase Hosting, the API and database on Heroku, and the matching model as its own service.",
+    ],
+    outcome: "Deployed to production. The platform is no longer running.",
+    links: [],
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
