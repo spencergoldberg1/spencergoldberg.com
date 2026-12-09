@@ -94,6 +94,7 @@ export const projects: Project[] = [
       { label: "Perfecti Guest on the App Store", href: "https://apps.apple.com/us/app/perfecti-guest/id6462482435" },
       { label: "Perfecti Server on the App Store", href: "https://apps.apple.com/us/app/perfecti-server/id6466302265" },
     ],
+    profile: { label: "More on this project at devconex.com", href: "https://devconex.com/projects/perfecti" },
   },
   {
     slug: "jb-home-watch",
@@ -124,6 +125,7 @@ export const projects: Project[] = [
     ],
     outcome: "Live at jbhomewatch.com.",
     links: [{ label: "Visit jbhomewatch.com", href: "https://jbhomewatch.com" }],
+    profile: { label: "More on this project at devconex.com", href: "https://devconex.com/projects/jb-home-watch" },
   },
   {
     slug: "web3-enabler",
