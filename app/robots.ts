@@ -2,7 +2,5 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: site.draft ? { userAgent: "*", disallow: "/" } : { userAgent: "*", allow: "/" },
-  };
+  return { rules: { userAgent: "*", allow: "/" }, host: site.url };
 }

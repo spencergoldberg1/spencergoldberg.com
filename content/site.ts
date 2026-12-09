@@ -1,44 +1,48 @@
 /**
  * All site content lives in this file. Edit here; no component changes needed.
- *
- * `draft: true` shows a "Draft" banner, lists what each project still needs,
- * and tells search engines not to index the site. Set it to false to publish.
- *
  * Empty strings and empty arrays are hidden on the page, so leave a field
  * blank rather than guessing.
  */
+import type { StaticImageData } from "next/image";
+import perfectiCover from "@/public/work/perfecti-cover.webp";
+import perfecti2 from "@/public/work/perfecti-2.webp";
+import jbCover from "@/public/work/jb-cover.webp";
+import jbBrand from "@/public/work/jb-brand.webp";
+import jbServices from "@/public/work/jb-services.webp";
+import jbMobile from "@/public/work/jb-mobile.webp";
+import jbMemberships from "@/public/work/jb-memberships.webp";
 
-export type Status = "Live" | "In development" | "Product work";
+export type Shot = { src: StaticImageData; alt: string };
 
 export type Project = {
   slug: string;
   name: string;
+  client: string;
   /** One line a non-technical reader understands. */
   summary: string;
   role: string;
-  year: string;
-  status: Status;
+  platform: string;
+  status: string;
   stack: string[];
+  cover: Shot;
+  gallery: Shot[];
   /** The business problem, in plain English. */
   problem: string;
   /** What was built and the decisions behind it. */
   work: string[];
   /** Results: shipped, in use, numbers. Leave empty until confirmed. */
-  outcome: string[];
+  outcome: string;
   links: { label: string; href: string }[];
-  /** Shown only while the site is in draft. */
-  missing: string[];
 };
 
 export const site = {
-  draft: true,
   name: "Spencer Goldberg",
   title: "Full-stack engineer and tech lead",
   location: "Boca Raton, Florida",
   url: "https://spencergoldberg.com",
   statement: "I build the product and lead the team that ships it.",
   intro:
-    "Full-stack engineer and tech lead in South Florida. I work across Node.js, React and Next.js, PostgreSQL and native iOS, and I run delivery for client products through DevConex, the software studio I founded.",
+    "Full-stack engineer and tech lead in South Florida. I design, build and ship mobile apps, web platforms and the backends behind them.",
   /** Contact address shown in the footer. Left blank until you choose one. */
   email: "",
   github: "https://github.com/spencergoldberg1",
@@ -49,140 +53,95 @@ export const site = {
 
 export const projects: Project[] = [
   {
-    slug: "ticket-marketplace",
-    name: "Event ticket marketplace",
-    summary: "Mobile marketplace for iOS and Android",
-    role: "Technical lead",
-    year: "2026",
-    status: "In development",
-    stack: ["Stripe", "Third-party ticket inventory API", "AWS", "Google Cloud"],
+    slug: "perfecti",
+    name: "Perfecti",
+    client: "Cocobolo Group",
+    summary: "Guest and server apps that connect the table to the person serving it",
+    role: "iOS and backend engineer",
+    platform: "iOS",
+    status: "Live on the App Store",
+    stack: ["Swift", "Node.js", "Firebase", "Stripe"],
+    cover: {
+      src: perfectiCover,
+      alt: "Three iPhone screens from the Perfecti guest app: a table of diners, a service and check control, and table setup",
+    },
+    gallery: [
+      {
+        src: perfecti2,
+        alt: "Perfecti guest app screens showing resources, connecting with a server, and the service and check control",
+      },
+    ],
     problem:
-      "A ticketing business needed its own mobile marketplace where customers find events near them, pay, and receive tickets, without the business ever buying inventory for an order that was not paid.",
+      "A server rarely knows a guest's preferences, allergies or occasion before reaching the table, and tips still run through the restaurant's card processor. Cocobolo Group wanted a pair of apps that fix both in any restaurant, with nothing to install on the point-of-sale system.",
     work: [
-      "Customers browse a curated list of events, filter by category and distance, check out with Stripe, and receive their tickets in the app.",
-      "Payment comes first. A Stripe webhook confirms the charge, and only then does the backend purchase the tickets from the inventory provider and deliver them to the customer.",
-      "Pricing, fees, markups and quantities are all calculated on the backend, so the app never decides what an order costs.",
-      "Tickets arrive in different formats and not always instantly, so the app notifies the customer when theirs are ready.",
-      "Wrote the technical documentation that maps each API endpoint and data field to a delivery milestone and a design screen, so the development team builds against one source.",
+      "Two native iOS apps written in Swift, one for guests and one for servers.",
+      "Guests keep a dining profile with preferences and allergies, and the server sees it before arriving at the table.",
+      "Guests ask for service or the check from the app, and the server is notified in real time.",
+      "Tips go through Stripe straight to the server's bank account. I built this flow on the Node.js backend after starting on the iOS app.",
+      "Each restaurant can turn tipping on or off to match its own policy.",
     ],
-    outcome: [],
-    links: [],
-    missing: [
-      "Whether the client can be named publicly",
-      "Mobile framework and backend stack",
-      "Screenshots from the design file",
-      "Current milestone and launch date",
-    ],
+    outcome: "Both apps are live on the App Store as free downloads.",
+    links: [{ label: "perfecti.com", href: "https://perfecti.com" }],
   },
   {
-    slug: "home-watch-website",
-    name: "Home watch company website",
-    summary: "Marketing site for a Palm Beach County service business",
+    slug: "jb-home-watch",
+    name: "JB Home Watch",
+    client: "JB Home Watch and Concierge",
+    summary: "Brand, design system and website for a Palm Beach County home watch company",
     role: "Design and development lead",
-    year: "2026",
+    platform: "Web",
     status: "Live",
     stack: ["Next.js", "Vercel", "Figma"],
+    cover: {
+      src: jbCover,
+      alt: "The JB Home Watch website on a laptop and a phone, showing the home page headline over palm trees and a tiled roof",
+    },
+    gallery: [
+      { src: jbBrand, alt: "JB Home brand sheet with the green and gold palette, logo, buttons and two typefaces" },
+      { src: jbServices, alt: "Services section of the site on a tablet with four photographed service cards" },
+      { src: jbMobile, alt: "Three phone screens showing packages, services and the consultation process" },
+      { src: jbMemberships, alt: "Membership section comparing the Essential and Premier home watch packages" },
+    ],
     problem:
-      "A home watch and concierge company serving seasonal residents needed a site that explains the service clearly and reads as trustworthy to owners who are away from their property.",
+      "Home watch is a trust business, and most providers' sites look alike. JB needed a site that feels personal and premium while still carrying a lot of detail: a 25-point inspection checklist, two membership tiers, a concierge menu and nine service communities.",
     work: [
+      "Built the brand first: a green and gold palette, two typefaces and a component system in Figma.",
       "Designed every page for desktop, tablet and phone before any code was written, and built only after the client signed off.",
-      "Built the site in Next.js and deployed it on Vercel.",
-      "Kept a single numbered change log of client feedback, so each revision was traceable to a request.",
+      "Laid the two memberships side by side so an owner can compare visit frequency, reporting and response time at a glance.",
+      "Developed the site in Next.js and deployed it on Vercel.",
+      "Tracked every round of client feedback in one numbered change log, so each revision traces back to a request.",
     ],
-    outcome: [],
-    links: [],
-    missing: [
-      "Whether the client can be named and the live site linked",
-      "Screenshots",
-      "Any result the client has shared (inquiries, traffic)",
-    ],
+    outcome: "Live at jbhomewatch.com.",
+    links: [{ label: "jbhomewatch.com", href: "https://jbhomewatch.com" }],
   },
+];
+
+/** Work without a public case study yet. */
+export const more = [
   {
-    slug: "devconex",
-    name: "DevConex",
-    summary: "Studio website with its own content admin",
-    role: "Founder and lead engineer",
-    year: "2026",
-    status: "Live",
-    stack: ["Next.js", "Vercel", "GitHub Actions", "Figma"],
-    problem:
-      "The studio needed a fast, search-friendly site whose projects and articles can be updated without a developer.",
-    work: [
-      "One repository holds two applications: the public site and a separate admin for managing content.",
-      "Each application deploys to its own Vercel project from a GitHub Actions workflow.",
-      "Designed from scratch in Figma, with a shared component page the build follows.",
-    ],
-    outcome: [],
-    links: [{ label: "devconex.com", href: "https://devconex.com" }],
-    missing: ["Screenshots", "Database and CMS details"],
-  },
-  {
-    slug: "web3-enabler",
     name: "Web3 Enabler",
-    summary: "Blockchain payments and data inside Salesforce",
-    role: "Lead developer",
-    year: "2024 to 2026",
-    status: "Product work",
-    stack: ["Node.js", "Salesforce", "Apex", "Lightning Web Components"],
-    problem:
-      "Companies that run on Salesforce wanted blockchain transactions to appear and be actioned in the system their teams already use.",
-    work: [
-      "Led development of the Node.js backend that carries the blockchain integrations.",
-      "Built the Lightning Web Components that present those integrations natively inside Salesforce.",
-    ],
-    outcome: [],
-    links: [],
-    missing: [
-      "Specific features you owned",
-      "Scale: customers, transaction volume, chains supported",
-      "Public listing or product link",
-    ],
+    summary: "Blockchain payments and data inside Salesforce. Led development of the Node.js backend and the Lightning Web Components that surface it.",
+    meta: "Lead developer, 2024 to 2026",
+    href: "",
+  },
+  {
+    name: "DevConex",
+    summary: "Studio website with its own content admin. Two Next.js applications in one repository, each deployed to Vercel from GitHub Actions.",
+    meta: "Founder and lead engineer",
+    href: "https://devconex.com",
+  },
+  {
+    name: "Event ticket marketplace",
+    summary: "iOS and Android marketplace. Stripe confirms payment by webhook before the backend buys inventory, and all pricing is calculated server-side.",
+    meta: "Technical lead, in development",
+    href: "",
   },
 ];
 
-export const experience = [
-  {
-    company: "DevConex Tech Solutions",
-    role: "Founder and lead engineer",
-    dates: "",
-    place: "Boca Raton, FL",
-    note: "Custom web, mobile and AI software for small and mid-sized businesses. I scope, architect and build, and direct a small delivery team.",
-  },
-  {
-    company: "Web3 Enabler",
-    role: "Lead developer",
-    dates: "2024 to 2026",
-    place: "",
-    note: "Salesforce-native blockchain software. Primarily the Node.js backend, with Lightning Web Components on the front end.",
-  },
-  {
-    company: "Cocobolo",
-    role: "Software engineer",
-    dates: "",
-    place: "",
-    note: "Started on the iOS app, then moved into the Node.js backend, including the Stripe tipping flow.",
-  },
-];
-
-export const education = {
-  school: "Florida Atlantic University",
-  degree: "B.S. Data Science and Analytics, minor in Artificial Intelligence",
-  honors: "Summa cum laude",
-};
-
-export const practice = [
-  {
-    title: "Flow before pixels",
-    body: "Every project starts with the full user flow and wireframes. Design begins only after the client signs off on them.",
-  },
-  {
-    title: "Design before code",
-    body: "Every screen is designed before development starts, so the team builds against something agreed, not something assumed.",
-  },
-  {
-    title: "One source for the team",
-    body: "I write the specification that ties each endpoint and data field to a screen and a milestone, and code goes through standards and quality checks before it ships.",
-  },
+export const capabilities = [
+  { title: "Mobile", body: "Native iOS in Swift and SwiftUI, App Store release, payments and real-time features." },
+  { title: "Web", body: "React and Next.js front ends, admin panels and design systems, deployed on Vercel." },
+  { title: "Backend", body: "Node.js and TypeScript APIs, PostgreSQL, Stripe, Firebase, and delivery pipelines on GitHub Actions." },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

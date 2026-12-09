@@ -12,20 +12,20 @@ npm run build    # production build
 
 ## Edit content
 
-Everything on the site comes from `content/site.ts`: the opening statement, projects, experience, education and contact links. Empty strings and empty arrays are hidden, so leave a field blank until it is confirmed.
+Everything on the site comes from `content/site.ts`: the opening statement, featured projects, the More work list, capabilities and contact links. Empty strings and empty arrays are hidden, so leave a field blank until it is confirmed.
 
 - Add a project: append an object to `projects`. It gets a row on the home page and its own page at `/work/<slug>`.
 - Add a resume: put `resume.pdf` in `public/` and set `site.resume` to `/resume.pdf`.
-- Publish: set `site.draft` to `false`. While it is `true` the site shows a draft banner, lists what each project still needs, and blocks search engines.
+- Add project images: put them in `public/work/` and import them at the top of `content/site.ts`.
 
 ## Structure
 
 ```
 app/layout.tsx            shell, metadata, header and contact footer
-app/page.tsx              home: statement, work index, process, experience
+app/page.tsx              home: statement, featured work, more work, capabilities
 app/work/[slug]/page.tsx  case study
 app/globals.css           design tokens (colors, font), print styles for PDF export
-components/chrome.tsx     header, draft banner, status mark, contact
+components/chrome.tsx     header, status mark, contact
 content/site.ts           all content
 ```
 

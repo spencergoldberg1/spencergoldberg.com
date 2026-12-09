@@ -1,80 +1,89 @@
+import Image from "next/image";
 import Link from "next/link";
 import { StatusMark } from "@/components/chrome";
-import { education, experience, practice, projects, site } from "@/content/site";
+import { capabilities, more, projects, site } from "@/content/site";
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-6xl px-6 md:px-10">
-      <section className="pb-20 pt-12 md:pb-28 md:pt-24">
-        <h1 className="settle max-w-[14ch] text-[clamp(2.75rem,8.5vw,6.5rem)] font-extrabold leading-[0.95] tracking-[-0.035em]">
+    <div className="mx-auto max-w-[84rem] px-5 md:px-10">
+      <section className="grid gap-8 pb-16 pt-10 md:grid-cols-12 md:items-end md:pb-24 md:pt-20">
+        <h1 className="settle text-[clamp(2.75rem,7.6vw,6.75rem)] font-extrabold leading-[0.94] tracking-[-0.04em] md:col-span-9">
           {site.statement}
         </h1>
-        <p className="mt-8 max-w-[58ch] text-lg leading-relaxed text-muted md:text-xl">{site.intro}</p>
+        <p className="max-w-[36ch] text-lg leading-relaxed text-muted md:col-span-3 md:pb-3">{site.intro}</p>
       </section>
 
-      <section id="work" aria-labelledby="work-h" className="scroll-mt-8">
-        <h2 id="work-h" className="text-lg text-muted">
-          Selected work
-        </h2>
-        <ul className="mt-4 border-t-2 border-ink">
-          {projects.map((p) => (
-            <li key={p.slug} className="border-b border-line">
-              <Link
-                href={`/work/${p.slug}`}
-                className="group grid gap-x-8 gap-y-1 py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_9rem] md:items-baseline"
-              >
-                <span className="text-[clamp(1.6rem,3.4vw,2.6rem)] font-bold leading-tight tracking-[-0.02em] group-hover:text-accent">
-                  {p.name}
-                </span>
-                <span className="text-muted">
-                  <span className="block text-ink">{p.summary}</span>
-                  {p.role}, {p.year}
-                </span>
-                <StatusMark status={p.status} />
+      <section id="work" aria-label="Selected work" className="scroll-mt-6">
+        <ul className="space-y-20 md:space-y-28">
+          {projects.map((p, i) => (
+            <li key={p.slug}>
+              <Link href={`/work/${p.slug}`} className="group block">
+                <div className="overflow-hidden rounded-2xl bg-panel md:rounded-[2rem]">
+                  <Image
+                    src={p.cover.src}
+                    alt={p.cover.alt}
+                    placeholder="blur"
+                    priority={i === 0}
+                    sizes="(min-width: 1400px) 1264px, 95vw"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+                <div className="mt-6 grid gap-x-10 gap-y-3 md:mt-8 md:grid-cols-12">
+                  <h2 className="text-[clamp(2rem,4.6vw,3.75rem)] font-extrabold leading-none tracking-[-0.03em] group-hover:text-accent md:col-span-5">
+                    {p.name}
+                  </h2>
+                  <p className="max-w-[44ch] text-lg leading-snug md:col-span-4 md:text-xl">{p.summary}</p>
+                  <dl className="space-y-1 text-muted md:col-span-3 md:text-right">
+                    <dt className="sr-only">Role</dt>
+                    <dd>{p.role}</dd>
+                    <dt className="sr-only">Platform and status</dt>
+                    <dd className="flex gap-x-3 md:justify-end">
+                      <span>{p.platform}</span>
+                      <StatusMark status={p.status} />
+                    </dd>
+                  </dl>
+                </div>
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="practice-h" className="mt-28">
-        <h2 id="practice-h" className="text-lg text-muted">
-          How I run a build
+      <section aria-labelledby="more-h" className="mt-28 md:mt-36">
+        <h2 id="more-h" className="text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold tracking-[-0.025em]">
+          More work
         </h2>
-        <div className="mt-6 grid gap-10 md:grid-cols-3">
-          {practice.map((p) => (
-            <div key={p.title}>
-              <h3 className="text-2xl font-bold tracking-tight">{p.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{p.body}</p>
+        <ul className="mt-6 border-t-2 border-ink">
+          {more.map((m) => (
+            <li key={m.name} className="grid gap-x-10 gap-y-2 border-b border-line py-7 md:grid-cols-12 md:items-baseline">
+              <h3 className="text-2xl font-bold tracking-tight md:col-span-4">
+                {m.href ? (
+                  <a href={m.href} className="underline decoration-line decoration-2 underline-offset-[6px] hover:decoration-accent">
+                    {m.name}
+                  </a>
+                ) : (
+                  m.name
+                )}
+              </h3>
+              <p className="max-w-[58ch] leading-relaxed md:col-span-5">{m.summary}</p>
+              <p className="text-muted md:col-span-3 md:text-right">{m.meta}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="cap-h" className="mt-28 md:mt-36">
+        <h2 id="cap-h" className="text-[clamp(1.75rem,3.2vw,2.5rem)] font-extrabold tracking-[-0.025em]">
+          What I build
+        </h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {capabilities.map((c) => (
+            <div key={c.title} className="rounded-2xl bg-panel p-7 md:p-9">
+              <h3 className="text-2xl font-bold tracking-tight">{c.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{c.body}</p>
             </div>
           ))}
         </div>
-      </section>
-
-      <section id="experience" aria-labelledby="exp-h" className="mt-28 scroll-mt-8">
-        <h2 id="exp-h" className="text-lg text-muted">
-          Experience
-        </h2>
-        <ul className="mt-4 border-t-2 border-ink">
-          {experience.map((e) => (
-            <li key={e.company} className="grid gap-x-8 gap-y-2 border-b border-line py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-              <div>
-                <h3 className="text-2xl font-bold tracking-tight">{e.company}</h3>
-                <p className="mt-1 text-muted">{[e.role, e.dates, e.place].filter(Boolean).join(", ")}</p>
-              </div>
-              <p className="max-w-[60ch] leading-relaxed">{e.note}</p>
-            </li>
-          ))}
-          <li className="grid gap-x-8 gap-y-2 py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-            <div>
-              <h3 className="text-2xl font-bold tracking-tight">{education.school}</h3>
-              <p className="mt-1 text-muted">Education</p>
-            </div>
-            <p className="max-w-[60ch] leading-relaxed">
-              {education.degree}. {education.honors}.
-            </p>
-          </li>
-        </ul>
       </section>
     </div>
   );
