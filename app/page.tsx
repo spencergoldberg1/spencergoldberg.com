@@ -47,14 +47,32 @@ export default function Home() {
               <li key={p.slug}>
                 <Link href={`/work/${p.slug}`} className="group block">
                   <div className="overflow-hidden rounded-[1.25rem] bg-panel">
-                    <Image
-                      src={p.cover.src}
-                      alt={p.cover.alt}
-                      placeholder="blur"
-                      priority={i === 0}
-                      sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 92vw"
-                      className="aspect-[5/4] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
+                    {p.cover ? (
+                      <Image
+                        src={p.cover.src}
+                        alt={p.cover.alt}
+                        placeholder="blur"
+                        priority={i === 0}
+                        sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 92vw"
+                        className="aspect-[5/4] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="flex aspect-[5/4] flex-col justify-between bg-band p-7 transition-colors duration-500 group-hover:bg-[#dbe2e8] md:p-9">
+                        <p className="text-sm text-muted">{p.client}</p>
+                        <div>
+                          <p className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">{p.name}</p>
+                          {p.stack.length > 0 && (
+                            <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-1.5">
+                              {p.stack.map((t) => (
+                                <li key={t} className="rounded-full bg-paper px-3 py-1 text-xs font-medium">
+                                  {t}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </div>
+                    )}
                   </div>
                   <div className="mt-4 flex items-baseline justify-between gap-4">
                     <h3 className="text-xl font-medium tracking-tight">{p.name}</h3>

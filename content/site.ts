@@ -23,7 +23,8 @@ export type Project = {
   role: string;
   platform: string;
   stack: string[];
-  cover: Shot;
+  /** Optional until images are supplied; the page shows a text tile instead. */
+  cover?: Shot;
   gallery: Shot[];
   /** The business problem, in plain English. */
   problem: string;
@@ -111,16 +112,40 @@ export const projects: Project[] = [
     outcome: "Live at jbhomewatch.com.",
     links: [{ label: "jbhomewatch.com", href: "https://jbhomewatch.com" }],
   },
+  {
+    slug: "web3-enabler",
+    name: "Web3 Enabler",
+    client: "Web3 Enabler, Inc.",
+    summary: "A suite of Salesforce add-ons for stablecoin payments and digital asset wallets",
+    role: "Lead developer, 2024 to 2026",
+    platform: "Salesforce",
+    stack: ["Node.js", "Lightning Web Components", "Apex", "Salesforce Flow"],
+    gallery: [],
+    problem:
+      "Web3 Enabler makes Salesforce apps for blockchain payments and digital assets, sold on the Salesforce AppExchange. The core app lets a business send a customer a link or QR code to pay in stablecoins or crypto, then tracks each payment in Salesforce. A companion wallet app lets financial advisors see a client's digital asset holdings next to their traditional investments.",
+    work: [
+      "Worked across the suite: Blockchain Payments, its Sales Cloud and Commerce Cloud versions, the Digital Asset Wallet for Financial Services Cloud, and the XRP and Cardano wallets.",
+      "Led development of the Node.js backend behind the apps.",
+      "Built the Lightning Web Components that bring payments and wallet data into Salesforce.",
+      "Built the Salesforce side in Apex, including the data model and Flow.",
+      "Built the payment link and QR code flow, and tracked each payment against its Salesforce records.",
+      "Integrated Bridge (Stripe Crypto) to convert incoming crypto to US dollars and deposit it in a bank account.",
+      "Added gasless transactions on BASE and Solana.",
+      "Connected client wallets to the Digital Asset Wallet through WalletConnect, xPub and read-only exchange accounts.",
+    ],
+    outcome: "The apps are published on the Salesforce AppExchange.",
+    links: [
+      { label: "web3enabler.com", href: "https://web3enabler.com" },
+      {
+        label: "the AppExchange listing",
+        href: "https://appexchange.salesforce.com/appxListingDetail?listingId=ee4c011b-7a5b-4a50-91fb-f28049390858",
+      },
+    ],
+  },
 ];
 
 /** Other projects, shown as a short list without their own page. */
 export const more = [
-  {
-    name: "Web3 Enabler",
-    summary: "Blockchain payments and data inside Salesforce. Led development of the Node.js backend and the Lightning Web Components that surface it.",
-    meta: "Lead developer, 2024 to 2026",
-    href: "",
-  },
   {
     name: "DevConex",
     summary: "Studio website with its own content admin. Two Next.js applications in one repository, each deployed to Vercel from GitHub Actions.",

@@ -49,16 +49,18 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       </Masthead>
 
       <div className="mx-auto max-w-[72rem] px-5 md:px-10">
-        <div className="mt-6 overflow-hidden rounded-[1.25rem] bg-panel md:mt-10">
-          <Image
-            src={p.cover.src}
-            alt={p.cover.alt}
-            placeholder="blur"
-            priority
-            sizes="(min-width: 1152px) 1072px, 92vw"
-            className="aspect-[16/9] w-full object-cover"
-          />
-        </div>
+        {p.cover && (
+          <div className="mt-6 overflow-hidden rounded-[1.25rem] bg-panel md:mt-10">
+            <Image
+              src={p.cover.src}
+              alt={p.cover.alt}
+              placeholder="blur"
+              priority
+              sizes="(min-width: 1152px) 1072px, 92vw"
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </div>
+        )}
 
         <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:gap-x-12">
           <div className="space-y-12 md:col-span-8">
