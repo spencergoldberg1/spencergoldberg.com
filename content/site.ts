@@ -17,6 +17,16 @@ import tp2 from "@/public/work/tp-2.webp";
 import w3eCover from "@/public/work/w3e-cover.webp";
 import w3eBridge from "@/public/work/w3e-bridge.webp";
 import w3eTransaction from "@/public/work/w3e-transaction.webp";
+import esCover from "@/public/work/es-cover.webp";
+import esDashboard from "@/public/work/es-dashboard.webp";
+import esMatch from "@/public/work/es-match.webp";
+import esMatching from "@/public/work/es-matching.webp";
+import esAssistant from "@/public/work/es-assistant.webp";
+import esPlans from "@/public/work/es-plans.webp";
+import esHow1 from "@/public/work/es-how-1.webp";
+import esHow2 from "@/public/work/es-how-2.webp";
+import esHow3 from "@/public/work/es-how-3.webp";
+import esHow4 from "@/public/work/es-how-4.webp";
 
 /** position: optional CSS object-position, for images whose subject is off-centre. */
 export type Shot = { src: StaticImageData; alt: string; position?: string };
@@ -216,7 +226,48 @@ export const projects: Project[] = [
     role: "Founder and lead engineer",
     platform: "Web",
     stack: ["Next.js", "Node.js", "PostgreSQL", "Stripe", "Python", "PyTorch", "AWS S3"],
-    gallery: [],
+    cover: {
+      src: esCover,
+      alt: "Ecomscope on a laptop and a phone: the product opportunities dashboard with Ecomscope Scores, and the AI assistant recommending products",
+    },
+    gallery: [
+      {
+        src: esDashboard,
+        alt: "Ecomscope dashboard listing matched products with the Ecomscope Score out of 10, profit, Amazon price and best retailer offer, with the AI assistant open",
+      },
+      {
+        src: esMatch,
+        alt: "Match detail for a water bottle: the Amazon listing next to the Walmart offer, a 97% match, the signals behind it and the profit breakdown",
+      },
+      {
+        src: esMatching,
+        alt: "The same bottle from Amazon and Walmart with detection boxes, color palettes and matching title words, scored as a 97% match",
+      },
+      {
+        src: esAssistant,
+        alt: "Ecomscope AI assistant answering a question about kitchen products with three ranked product cards",
+      },
+      {
+        src: esPlans,
+        alt: "Ecomscope plans page with the 5-day free trial and the Scout subscription",
+      },
+      {
+        src: esHow1,
+        alt: "How Ecomscope works, step 1: collect listings from Amazon and retailers and pair them up",
+      },
+      {
+        src: esHow2,
+        alt: "How Ecomscope works, step 2: compare seven signals across text, meaning, image, color, brand and price",
+      },
+      {
+        src: esHow3,
+        alt: "How Ecomscope works, step 3: a calibrated random forest turns the signals into a match probability, with a retraining loop",
+      },
+      {
+        src: esHow4,
+        alt: "How Ecomscope works, step 4: profit after fees becomes an Ecomscope Score out of 10 and a ranked list",
+      },
+    ],
     problem:
       "Finding products to resell on Amazon means checking the same item across many online stores to see where it is cheaper. Ecomscope did that matching automatically. It compared product images and text across retailers, found the listings that were the same item, and showed subscribers where the price gap made a resale worthwhile.",
     work: [
