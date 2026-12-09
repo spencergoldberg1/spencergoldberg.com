@@ -281,6 +281,29 @@ export const projects: Project[] = [
     outcome: "Deployed to production. The platform is no longer running.",
     links: [],
   },
+  {
+    slug: "holotask",
+    name: "HoloTask",
+    client: "HoloTask",
+    summary: "An iOS project management app that puts a team's projects, tickets, chat and meetings in one workspace",
+    role: "Founder and lead engineer",
+    platform: "iOS",
+    stack: ["SwiftUI", "Swift", "Firebase", "Cloud Functions", "Node.js"],
+    gallery: [],
+    problem:
+      "Small teams often split their work across a task tracker, a chat app and a calendar. HoloTask put them in one iOS app. A team shares a workspace, organizes work into projects and tickets, talks in channels and direct messages, and schedules meetings next to the work they are about.",
+    work: [
+      "Designed and built the iOS app in SwiftUI: workspaces, projects, and tickets with subtasks, attachments, assignees, due dates and To Do, In Progress and Done statuses.",
+      "Built team chat with channels, direct messages and threads, including photo and file attachments.",
+      "Built meeting scheduling and a calendar feed, so a person's tickets and meetings show up in their own calendar app.",
+      "Built the Firebase backend: sign-in with Apple, Google and email, Firestore, Storage, Cloud Functions and push notifications.",
+      "Built workspace invites by secure link, email and phone contacts, with membership changes handled only on the server.",
+      "Wrote membership-based security rules with automated tests, and set up local development on the Firebase emulators with demo data.",
+      "Created a design system of color, type, spacing and button tokens, and used it to redesign the app.",
+    ],
+    outcome: "Released on the App Store. The app is no longer available.",
+    links: [],
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
