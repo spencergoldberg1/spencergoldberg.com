@@ -36,7 +36,7 @@ export default function Home() {
                   placeholder="blur"
                   priority
                   sizes="(min-width: 1152px) 240px, (min-width: 768px) 22vw, 256px"
-                  className="aspect-[4/5] w-full object-cover object-top"
+                  className="aspect-[4/5] w-full object-cover"
                 />
               </div>
             </div>

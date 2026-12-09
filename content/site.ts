@@ -11,6 +11,7 @@ import jbBrand from "@/public/work/jb-brand.webp";
 import jbServices from "@/public/work/jb-services.webp";
 import jbMobile from "@/public/work/jb-mobile.webp";
 import jbMemberships from "@/public/work/jb-memberships.webp";
+import me from "@/public/me.jpg";
 
 export type Shot = { src: StaticImageData; alt: string };
 
@@ -50,7 +51,7 @@ export const site = {
   github: "https://github.com/spencergoldberg1",
   linkedin: "https://www.linkedin.com/in/spencermgoldberg/",
   /** Headshot shown in the home intro. Import it at the top of this file; leave undefined to hide. */
-  photo: undefined as Shot | undefined,
+  photo: { src: me, alt: "Portrait of Spencer Goldberg" } as Shot | undefined,
   /** Put the file in /public and set this to "/resume.pdf". */
   resume: "",
 };
