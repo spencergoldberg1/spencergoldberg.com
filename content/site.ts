@@ -7,7 +7,6 @@ import type { StaticImageData } from "next/image";
 import perfectiCover from "@/public/work/perfecti-cover.webp";
 import perfecti2 from "@/public/work/perfecti-2.webp";
 import jbCover from "@/public/work/jb-cover.webp";
-import jbBrand from "@/public/work/jb-brand.webp";
 import jbServices from "@/public/work/jb-services.webp";
 import jbMobile from "@/public/work/jb-mobile.webp";
 import jbMemberships from "@/public/work/jb-memberships.webp";
@@ -75,7 +74,7 @@ export const site = {
   url: "https://spencergoldberg.com",
   statement: "I build the product and lead the team that ships it.",
   intro:
-    "Full-stack engineer and tech lead in South Florida. I design, build and ship mobile apps, web platforms and the backends behind them.",
+    "Full-stack engineer and tech lead in South Florida. I build and ship mobile apps, web platforms and the backends behind them.",
   /** Contact address shown in the footer. Left blank until you choose one. */
   email: "",
   github: "https://github.com/spencergoldberg1",
@@ -265,7 +264,7 @@ export const projects: Project[] = [
     problem:
       "Small teams often split their work across a task tracker, a chat app and a calendar. HoloTask put them in one iOS app. A team shares a workspace, organizes work into projects and tickets, talks in channels and direct messages, and schedules meetings next to the work they are about.",
     work: [
-      "Designed and built the iOS app in SwiftUI: workspaces, projects, and tickets with subtasks, attachments, assignees, due dates and To Do, In Progress and Done statuses.",
+      "Built the iOS app in SwiftUI: workspaces, projects, and tickets with subtasks, attachments, assignees, due dates and To Do, In Progress and Done statuses.",
       "Built team chat with channels, direct messages and threads, including photo and file attachments.",
       "Built meeting scheduling and a calendar feed, so a person's tickets and meetings show up in their own calendar app.",
       "Built the Firebase backend: sign-in with Apple, Google and email, Firestore, Storage, Cloud Functions and push notifications.",
@@ -279,16 +278,15 @@ export const projects: Project[] = [
     slug: "jb-home-watch",
     name: "JB Home Watch",
     client: "JB Home Watch and Concierge",
-    summary: "Brand, design system and website for a Palm Beach County home watch company",
-    role: "Design and development lead",
+    summary: "Website for a Palm Beach County home watch company",
+    role: "Development lead",
     platform: "Web",
-    stack: ["Next.js", "Vercel", "Figma"],
+    stack: ["Next.js", "Vercel"],
     cover: {
       src: jbCover,
       alt: "The JB Home Watch website on a laptop and a phone, showing the home page headline over palm trees and a tiled roof",
     },
     gallery: [
-      { src: jbBrand, alt: "JB Home brand sheet with the green and gold palette, logo, buttons and two typefaces" },
       { src: jbServices, alt: "Services section of the site on a tablet with four photographed service cards" },
       { src: jbMobile, alt: "Three phone screens showing packages, services and the consultation process" },
       { src: jbMemberships, alt: "Membership section comparing the Essential and Premier home watch packages" },
@@ -296,9 +294,8 @@ export const projects: Project[] = [
     problem:
       "Home watch is a trust business, and most providers' sites look alike. JB needed a site that feels personal and premium while still carrying a lot of detail: a 25-point inspection checklist, two membership tiers, a concierge menu and nine service communities.",
     work: [
-      "Built the brand first: a green and gold palette, two typefaces and a component system in Figma.",
-      "Designed every page for desktop, tablet and phone before any code was written, and built only after the client signed off.",
-      "Laid the two memberships side by side so an owner can compare visit frequency, reporting and response time at a glance.",
+      "Built every page for desktop, tablet and phone from the designs the client signed off on.",
+      "Built the membership comparison so an owner can compare visit frequency, reporting and response time at a glance.",
       "Developed the site in Next.js and deployed it on Vercel.",
       "Tracked every round of client feedback in one numbered change log, so each revision traces back to a request.",
     ],
