@@ -12,6 +12,8 @@ import jbServices from "@/public/work/jb-services.webp";
 import jbMobile from "@/public/work/jb-mobile.webp";
 import jbMemberships from "@/public/work/jb-memberships.webp";
 import me from "@/public/me.jpg";
+import w3eBridge from "@/public/work/w3e-bridge.webp";
+import w3eTransaction from "@/public/work/w3e-transaction.webp";
 
 export type Shot = { src: StaticImageData; alt: string };
 
@@ -129,7 +131,16 @@ export const projects: Project[] = [
     role: "Lead developer, 2024 to 2026",
     platform: "Salesforce",
     stack: ["Node.js", "Lightning Web Components", "Apex", "Salesforce Flow"],
-    gallery: [],
+    cover: {
+      src: w3eBridge,
+      alt: "Salesforce screen for creating Bridge liquidation addresses, with EURC, PYUSD and USDC selected on Solana and ACH as the payment method",
+    },
+    gallery: [
+      {
+        src: w3eTransaction,
+        alt: "Outbound USDC transaction record in the Web3 Enabler Salesforce app, pending approval",
+      },
+    ],
     problem:
       "Web3 Enabler makes Salesforce apps for blockchain payments and digital assets, sold on the Salesforce AppExchange. The core app lets a business send a customer a link or QR code to pay in stablecoins or crypto, then tracks each payment in Salesforce. A companion wallet app lets financial advisors see a client's digital asset holdings next to their traditional investments.",
     work: [
