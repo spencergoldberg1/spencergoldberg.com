@@ -38,6 +38,7 @@ import htCover from "@/public/work/ht-cover.webp";
 import htTickets from "@/public/work/ht-tickets.webp";
 import htChat from "@/public/work/ht-chat.webp";
 import htSchedule from "@/public/work/ht-schedule.webp";
+import htSetup from "@/public/work/ht-setup.webp";
 
 /** position: optional CSS object-position, for images whose subject is off-centre. */
 export type Shot = { src: StaticImageData; alt: string; position?: string };
@@ -305,6 +306,10 @@ export const projects: Project[] = [
       alt: "HoloTask on three iPhones: the workspace home, a project's ticket list and the Tasks and Meets timeline",
     },
     gallery: [
+      {
+        src: htSetup,
+        alt: "HoloTask new project form with a photo, name, description, client and members, next to the workspace setup step for inviting the team",
+      },
       {
         src: htTickets,
         alt: "HoloTask project screen with tickets filtered by status, next to a ticket with its assignee, due date and subtasks",
