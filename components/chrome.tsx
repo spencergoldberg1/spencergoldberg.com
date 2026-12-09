@@ -13,7 +13,7 @@ export function Header() {
         <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label={`${site.name}, home`}>
           <span
             aria-hidden
-            className="grid size-9 shrink-0 place-items-center rounded-lg bg-ink text-[0.8rem] font-extrabold tracking-tight text-white transition-colors group-hover:bg-accent"
+            className="grid size-9 shrink-0 place-items-center rounded-lg bg-ink text-[0.8rem] font-extrabold tracking-tight text-white"
           >
             {initials}
           </span>
@@ -24,11 +24,8 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="no-print flex items-center gap-5 text-[0.95rem] text-muted md:gap-7">
-          <Link href="/#work" className="hidden hover:text-ink sm:inline">
-            Work
-          </Link>
-          <Link href="/#capabilities" className="hidden hover:text-ink md:inline">
-            Capabilities
+          <Link href="/#projects" className="hidden hover:text-ink sm:inline">
+            Projects
           </Link>
           {site.github && (
             <a href={site.github} className="hidden hover:text-ink md:inline">
@@ -37,23 +34,13 @@ export function Header() {
           )}
           <Link
             href="/#contact"
-            className="whitespace-nowrap rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent"
+            className="whitespace-nowrap rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-85"
           >
             Get in touch
           </Link>
         </nav>
       </div>
     </header>
-  );
-}
-
-export function StatusMark({ status }: { status: string }) {
-  const live = status.startsWith("Live");
-  return (
-    <span className="inline-flex items-center gap-2 whitespace-nowrap">
-      <span aria-hidden className={`size-2 rounded-full ${live ? "bg-live" : "bg-muted"}`} />
-      {status}
-    </span>
   );
 }
 

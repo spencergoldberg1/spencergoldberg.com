@@ -6,7 +6,7 @@ export default function NotFound() {
       <h1 className="text-5xl font-extrabold tracking-tight">This page does not exist.</h1>
       <p className="mt-6 text-lg text-muted">
         The link may be old.{" "}
-        <Link href="/" className="text-accent underline underline-offset-4">
+        <Link href="/" className="font-semibold text-ink underline underline-offset-4">
           Go to the home page
         </Link>
         .

@@ -22,7 +22,6 @@ export type Project = {
   summary: string;
   role: string;
   platform: string;
-  status: string;
   stack: string[];
   cover: Shot;
   gallery: Shot[];
@@ -59,7 +58,6 @@ export const projects: Project[] = [
     summary: "Guest and server apps that connect the table to the person serving it",
     role: "iOS and backend engineer",
     platform: "iOS",
-    status: "Live on the App Store",
     stack: ["Swift", "Node.js", "Firebase", "Stripe"],
     cover: {
       src: perfectiCover,
@@ -90,7 +88,6 @@ export const projects: Project[] = [
     summary: "Brand, design system and website for a Palm Beach County home watch company",
     role: "Design and development lead",
     platform: "Web",
-    status: "Live",
     stack: ["Next.js", "Vercel", "Figma"],
     cover: {
       src: jbCover,
@@ -116,7 +113,7 @@ export const projects: Project[] = [
   },
 ];
 
-/** Work without a public case study yet. */
+/** Other projects, shown as a short list without their own page. */
 export const more = [
   {
     name: "Web3 Enabler",
@@ -136,12 +133,6 @@ export const more = [
     meta: "Technical lead, in development",
     href: "",
   },
-];
-
-export const capabilities = [
-  { title: "Mobile", body: "Native iOS in Swift and SwiftUI, App Store release, payments and real-time features." },
-  { title: "Web", body: "React and Next.js front ends, admin panels and design systems, deployed on Vercel." },
-  { title: "Backend", body: "Node.js and TypeScript APIs, PostgreSQL, Stripe, Firebase, and delivery pipelines on GitHub Actions." },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
