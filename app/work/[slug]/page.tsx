@@ -16,20 +16,21 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="border-t border-line pt-4">
+    <div className="border-t border-line pt-3">
       <dt className="text-sm text-muted">{label}</dt>
-      <dd className="mt-1 text-lg font-semibold leading-snug">{children}</dd>
+      <dd className="mt-1 font-semibold leading-snug">{children}</dd>
     </div>
   );
 }
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
+function Step({ id, n, title, children }: { id: string; n: number; title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-x-10 gap-y-4 py-12 md:grid-cols-12 md:py-16">
-      <h2 className="text-[clamp(1.6rem,2.8vw,2.25rem)] font-extrabold leading-tight tracking-[-0.025em] md:col-span-4">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24 border-t border-line py-10 md:py-14">
+      <p className="text-sm font-semibold tabular-nums text-muted">{String(n).padStart(2, "0")}</p>
+      <h2 id={`${id}-h`} className="mt-2 text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold leading-tight tracking-[-0.025em]">
         {title}
       </h2>
-      <div className="max-w-[62ch] text-lg leading-relaxed md:col-span-8 md:text-xl md:leading-relaxed">{children}</div>
+      <div className="mt-5 max-w-[64ch] text-lg leading-relaxed">{children}</div>
     </section>
   );
 }
@@ -38,92 +39,119 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const p = getProject((await params).slug);
   if (!p) notFound();
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
+  const screens = [p.cover, ...p.gallery].filter((s) => s?.src);
+
+  const steps = [
+    p.problem && { id: "problem", title: "The problem" },
+    p.work.length > 0 && { id: "built", title: "What I built" },
+    (p.outcome || p.links.length > 0) && { id: "outcome", title: "Outcome" },
+    screens.length > 0 && { id: "screens", title: "Screens" },
+  ].filter(Boolean) as { id: string; title: string }[];
+  const n = (id: string) => steps.findIndex((s) => s.id === id) + 1;
 
   return (
-    <article className="mx-auto max-w-[84rem] px-5 md:px-10">
-      <header className="pb-10 pt-8 md:pb-14 md:pt-16">
+    <article className="mx-auto max-w-[72rem] px-5 md:px-10">
+      <header className="pb-10 pt-6 md:pb-14 md:pt-12">
         <Link href="/#work" className="no-print text-muted underline underline-offset-4 hover:text-ink">
           All work
         </Link>
-        <h1 className="mt-6 text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em]">{p.name}</h1>
-        <p className="mt-6 max-w-[40ch] text-xl leading-snug text-muted md:text-3xl md:leading-snug">{p.summary}</p>
+        <h1 className="mt-6 text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">{p.name}</h1>
+        <p className="mt-5 max-w-[44ch] text-xl leading-snug text-muted md:text-2xl md:leading-snug">{p.summary}</p>
+
+        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 md:grid-cols-5">
+          <Fact label="Client">{p.client}</Fact>
+          <Fact label="My role">{p.role}</Fact>
+          <Fact label="Platform">{p.platform}</Fact>
+          <Fact label="Status">
+            <StatusMark status={p.status} />
+          </Fact>
+          {p.stack.length > 0 && <Fact label="Built with">{p.stack.join(", ")}</Fact>}
+        </dl>
       </header>
 
-      <div className="overflow-hidden rounded-2xl bg-panel md:rounded-[2rem]">
-        <Image
-          src={p.cover.src}
-          alt={p.cover.alt}
-          placeholder="blur"
-          priority
-          sizes="(min-width: 1400px) 1264px, 95vw"
-          className="aspect-[4/3] w-full object-cover"
-        />
-      </div>
-
-      <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 md:mt-14 md:grid-cols-5">
-        <Fact label="Client">{p.client}</Fact>
-        <Fact label="My role">{p.role}</Fact>
-        <Fact label="Platform">{p.platform}</Fact>
-        <Fact label="Status">
-          <StatusMark status={p.status} />
-        </Fact>
-        <Fact label="Built with">{p.stack.join(", ")}</Fact>
-      </dl>
-
-      <div className="mt-6 divide-y divide-line md:mt-10">
-        <Block title="The problem">
-          <p>{p.problem}</p>
-        </Block>
-
-        <Block title="What I built">
-          <ul className="space-y-5">
-            {p.work.map((w) => (
-              <li key={w}>{w}</li>
+      <div className="md:grid md:grid-cols-12 md:gap-x-10">
+        <nav aria-label="On this page" className="no-print hidden md:col-span-3 md:block">
+          <ol className="sticky top-24 space-y-2 border-t border-line pt-10 text-muted">
+            {steps.map((s, i) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="flex gap-3 hover:text-ink">
+                  <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  {s.title}
+                </a>
+              </li>
             ))}
-          </ul>
-        </Block>
+          </ol>
+        </nav>
 
-        {(p.outcome || p.links.length > 0) && (
-          <Block title="Outcome">
-            {p.outcome && <p>{p.outcome}</p>}
-            {p.links.length > 0 && (
-              <p className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
-                {p.links.map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    className="font-semibold text-accent underline decoration-2 underline-offset-[6px]"
-                  >
-                    Visit {l.label}
-                  </a>
+        <div className="md:col-span-9">
+          {p.problem && (
+            <Step id="problem" n={n("problem")} title="The problem">
+              <p>{p.problem}</p>
+            </Step>
+          )}
+
+          {p.work.length > 0 && (
+            <Step id="built" n={n("built")} title="What I built">
+              <ol className="space-y-4">
+                {p.work.map((w, i) => (
+                  <li key={w} className="flex gap-4">
+                    <span aria-hidden className="mt-[0.2em] text-sm font-semibold tabular-nums text-muted">
+                      {i + 1}.
+                    </span>
+                    <span>{w}</span>
+                  </li>
                 ))}
-              </p>
-            )}
-          </Block>
-        )}
+              </ol>
+            </Step>
+          )}
+
+          {(p.outcome || p.links.length > 0) && (
+            <Step id="outcome" n={n("outcome")} title="Outcome">
+              {p.outcome && <p>{p.outcome}</p>}
+              {p.links.length > 0 && (
+                <p className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
+                  {p.links.map((l) => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      className="font-semibold text-accent underline decoration-2 underline-offset-[6px]"
+                    >
+                      Visit {l.label}
+                    </a>
+                  ))}
+                </p>
+              )}
+            </Step>
+          )}
+
+          {screens.length > 0 && (
+            <Step id="screens" n={n("screens")} title="Screens">
+              <div className={`grid gap-4 ${screens.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                {screens.map((g) => (
+                  <figure key={g.alt}>
+                    <div className="overflow-hidden rounded-xl border border-line bg-panel">
+                      <Image
+                        src={g.src}
+                        alt={g.alt}
+                        placeholder="blur"
+                        sizes="(min-width: 1152px) 380px, (min-width: 640px) 45vw, 90vw"
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-sm leading-snug text-muted">{g.alt}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </Step>
+          )}
+        </div>
       </div>
 
-      {p.gallery.length > 0 && (
-        <section aria-label="Screens" className={`grid gap-4 md:gap-6 ${p.gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
-          {p.gallery.map((g) => (
-            <figure key={g.alt} className="overflow-hidden rounded-2xl bg-panel md:rounded-[1.75rem]">
-              <Image
-                src={g.src}
-                alt={g.alt}
-                placeholder="blur"
-                sizes={p.gallery.length > 1 ? "(min-width: 768px) 50vw, 95vw" : "(min-width: 1400px) 1264px, 95vw"}
-                className={`w-full object-cover ${p.gallery.length > 1 ? "aspect-[4/3]" : "aspect-[4/3]"}`}
-              />
-            </figure>
-          ))}
-        </section>
-      )}
-
-      <nav aria-label="Next project" className="no-print mt-24 border-t-2 border-ink pt-8">
+      <nav aria-label="Next project" className="no-print mt-16 border-t-2 border-ink pt-8">
         <p className="text-muted">Next project</p>
         <Link
           href={`/work/${next.slug}`}
-          className="mt-2 block text-[clamp(2.25rem,6vw,4.75rem)] font-extrabold leading-none tracking-[-0.03em] hover:text-accent"
+          className="mt-2 inline-block text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-none tracking-[-0.03em] hover:text-accent"
         >
           {next.name}
         </Link>
