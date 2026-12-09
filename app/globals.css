@@ -2,14 +2,15 @@
 @import "@fontsource-variable/schibsted-grotesk";
 
 @theme {
-  --color-paper: #ffffff;
-  --color-panel: #f2f4f7;
-  --color-band: #e4e9ed;
-  --color-ink: #101a33;
-  --color-muted: #5a647c;
-  --color-line: #dfe3ea;
-  --color-accent: #101a33;
-  --color-live: #0b7a55;
+  --color-paper: #fbf9f5;
+  --color-panel: #f3eee5;
+  --color-band: #efe8dc;
+  --color-band-deep: #e6dccb;
+  --color-ink: #14201b;
+  --color-muted: #5c665f;
+  --color-line: #e2d9c9;
+  --color-accent: #1f5c45;
+  --color-cream: #f7f3ec;
   --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 }
 

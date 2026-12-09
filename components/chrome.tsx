@@ -1,18 +1,34 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { ChatIcon, GitHubIcon, LinkedInIcon, Mark } from "@/components/icons";
 
 type Section = "home" | "work";
 
-const initials = site.name
-  .split(" ")
-  .map((w) => w[0])
-  .join("");
-
-function ChatIcon() {
+/** Round icon buttons for the profiles that are filled in. */
+export function SocialLinks({ tone = "light" }: { tone?: "light" | "dark" }) {
+  const items = [
+    { label: "LinkedIn", href: site.linkedin, Icon: LinkedInIcon },
+    { label: "GitHub", href: site.github, Icon: GitHubIcon },
+  ].filter((i) => i.href);
+  const style =
+    tone === "dark"
+      ? "border-white/20 text-white hover:bg-white hover:text-ink"
+      : "border-ink/10 bg-paper text-ink hover:border-accent hover:bg-accent hover:text-white";
   return (
-    <svg aria-hidden viewBox="0 0 20 20" className="size-3.5" fill="currentColor">
-      <path d="M10 2.5c-4.4 0-8 2.9-8 6.6 0 2 1.1 3.8 2.8 5l-.6 3.4 3.6-2c.7.2 1.4.2 2.2.2 4.4 0 8-2.9 8-6.6S14.4 2.5 10 2.5Z" />
-    </svg>
+    <ul className="flex gap-2">
+      {items.map(({ label, href, Icon }) => (
+        <li key={label}>
+          <a
+            href={href}
+            aria-label={label}
+            title={label}
+            className={`grid size-9 place-items-center rounded-full border transition-colors ${style}`}
+          >
+            <Icon />
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -25,13 +41,11 @@ function Header({ active }: { active: Section }) {
   return (
     <header className="mx-auto flex w-full max-w-[72rem] items-center justify-between gap-4 px-5 pt-5 md:px-10 md:pt-7">
       <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-        <span aria-hidden className="grid size-7 place-items-center rounded-md bg-ink text-[0.68rem] font-bold text-white">
-          {initials}
-        </span>
+        <Mark className="size-8" />
         <span className="whitespace-nowrap">{site.name}</span>
       </Link>
 
-      <nav aria-label="Main" className="no-print hidden items-center gap-1 text-sm md:flex">
+      <nav aria-label="Main" className="no-print hidden items-center gap-1 rounded-full bg-paper/50 p-1 text-sm md:flex">
         {nav.map((n) => (
           <Link
             key={n.key}
@@ -44,22 +58,29 @@ function Header({ active }: { active: Section }) {
             {n.label}
           </Link>
         ))}
-        {site.github && (
-          <a href={site.github} className="rounded-full px-3.5 py-1.5 text-muted transition-colors hover:text-ink">
-            GitHub
-          </a>
-        )}
       </nav>
 
-      <Link
-        href="/#contact"
-        className="no-print inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-paper py-1.5 pl-4 pr-1.5 text-sm font-medium shadow-sm transition-shadow hover:shadow"
-      >
-        Let&rsquo;s talk
-        <span className="grid size-6 place-items-center rounded-full bg-ink text-white">
-          <ChatIcon />
-        </span>
-      </Link>
+      <div className="no-print flex items-center gap-2">
+        {site.linkedin && (
+          <a
+            href={site.linkedin}
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            className="hidden size-9 place-items-center rounded-full bg-paper text-ink shadow-sm transition-colors hover:bg-accent hover:text-white sm:grid"
+          >
+            <LinkedInIcon />
+          </a>
+        )}
+        <Link
+          href="/#contact"
+          className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-accent py-1.5 pl-4 pr-1.5 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90"
+        >
+          Let&rsquo;s talk
+          <span className="grid size-6 place-items-center rounded-full bg-cream text-accent">
+            <ChatIcon />
+          </span>
+        </Link>
+      </div>
     </header>
   );
 }
@@ -79,17 +100,19 @@ export function Masthead({ active, children }: { active: Section; children: Reac
 export function Contact() {
   const links = [
     { label: "GitHub", href: site.github },
-    { label: "LinkedIn", href: site.linkedin },
     { label: "Resume (PDF)", href: site.resume },
   ].filter((l) => l.href);
   return (
     <footer id="contact" className="mt-24 scroll-mt-4 px-2.5 pb-2.5 md:mt-32 md:px-4 md:pb-4">
       <div className="rounded-[1.5rem] bg-ink text-white md:rounded-[2.25rem]">
         <div className="mx-auto grid max-w-[72rem] gap-10 px-5 py-16 md:grid-cols-12 md:px-10 md:py-24">
-          <h2 className="text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em] md:col-span-7">
-            Have something that needs building?
-          </h2>
-          <div className="flex flex-col gap-3 md:col-span-5 md:items-end md:justify-end">
+          <div className="md:col-span-7">
+            <Mark className="size-10" />
+            <h2 className="mt-8 text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+              Have something that needs building?
+            </h2>
+          </div>
+          <div className="flex flex-col gap-4 md:col-span-5 md:items-end md:justify-end">
             {site.email && (
               <a
                 href={`mailto:${site.email}`}
@@ -98,7 +121,16 @@ export function Contact() {
                 {site.email}
               </a>
             )}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 md:justify-end">
+              {site.linkedin && (
+                <a
+                  href={site.linkedin}
+                  className="inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-white"
+                >
+                  <LinkedInIcon className="size-4 text-accent" />
+                  Connect on LinkedIn
+                </a>
+              )}
               {links.map((l) => (
                 <a
                   key={l.label}

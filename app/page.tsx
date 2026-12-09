@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Masthead } from "@/components/chrome";
+import { Masthead, SocialLinks } from "@/components/chrome";
 import { more, projects, site } from "@/content/site";
 
 const [first, ...rest] = site.name.split(" ");
@@ -9,21 +9,45 @@ export default function Home() {
   return (
     <>
       <Masthead active="home">
-        <div className="grid gap-10 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
+        <div className="grid gap-10 md:grid-cols-12 md:items-end md:gap-x-8">
+          <div className={site.photo ? "md:col-span-5" : "md:col-span-7"}>
             <p className="text-sm text-muted">Hello, I&rsquo;m</p>
-            <h1 className="settle mt-2 text-[clamp(3rem,8vw,6.25rem)] font-semibold leading-[0.92] tracking-[-0.045em]">
+            <h1
+              className={`settle mt-2 font-semibold leading-[0.92] tracking-[-0.045em] ${
+                site.photo ? "text-[clamp(3rem,6.4vw,5.25rem)]" : "text-[clamp(3rem,8vw,6.25rem)]"
+              }`}
+            >
               {first}
               <br />
               {rest.join(" ")}
             </h1>
+            <div className="no-print mt-8 flex items-center gap-3">
+              <span className="text-sm text-muted">Find me online</span>
+              <SocialLinks />
+            </div>
           </div>
-          <div className="md:col-span-5 md:pb-2">
+
+          {site.photo && (
+            <div className="md:col-span-3">
+              <div className="mx-auto max-w-[16rem] overflow-hidden rounded-[1.5rem] bg-band-deep shadow-[0_24px_48px_-28px_rgba(20,32,27,0.45)] md:max-w-none">
+                <Image
+                  src={site.photo.src}
+                  alt={site.photo.alt}
+                  placeholder="blur"
+                  priority
+                  sizes="(min-width: 1152px) 240px, (min-width: 768px) 22vw, 256px"
+                  className="aspect-[4/5] w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          )}
+
+          <div className={`md:pb-2 ${site.photo ? "md:col-span-4" : "md:col-span-5"}`}>
             <p className="text-lg font-semibold leading-snug tracking-tight md:text-xl">{site.statement}</p>
             <p className="mt-3 leading-relaxed text-muted">{site.intro}</p>
             <a
               href="#work"
-              className="no-print mt-6 inline-flex rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-85"
+              className="no-print mt-6 inline-flex rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
               Explore work
             </a>
@@ -57,14 +81,14 @@ export default function Home() {
                         className="aspect-[5/4] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <div className="flex aspect-[5/4] flex-col justify-between bg-band p-7 transition-colors duration-500 group-hover:bg-[#dbe2e8] md:p-9">
+                      <div className="flex aspect-[5/4] flex-col justify-between bg-band p-7 transition-colors duration-500 group-hover:bg-band-deep md:p-9">
                         <p className="text-sm text-muted">{p.client}</p>
                         <div>
                           <p className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.04em]">{p.name}</p>
                           {p.stack.length > 0 && (
                             <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-1.5">
                               {p.stack.map((t) => (
-                                <li key={t} className="rounded-full bg-paper px-3 py-1 text-xs font-medium">
+                                <li key={t} className="rounded-full bg-paper px-3 py-1 text-xs font-medium text-accent">
                                   {t}
                                 </li>
                               ))}

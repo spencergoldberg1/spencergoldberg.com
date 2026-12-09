@@ -106,12 +106,20 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                   <a
                     key={l.href}
                     href={l.href}
-                    className="rounded-full bg-ink px-4 py-2.5 text-center text-sm font-medium text-white transition-opacity hover:opacity-85"
+                    className="rounded-full bg-accent px-4 py-2.5 text-center text-sm font-medium text-white transition-opacity hover:opacity-90"
                   >
                     Visit {l.label} ↗
                   </a>
                 ))}
               </div>
+            )}
+            {p.profile && (
+              <a
+                href={p.profile.href}
+                className="mt-4 inline-block text-sm text-muted underline decoration-line underline-offset-4 hover:text-ink hover:decoration-ink"
+              >
+                {p.profile.label} ↗
+              </a>
             )}
           </aside>
         </div>
@@ -140,7 +148,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             </span>
             <span
               aria-hidden
-              className="grid size-11 shrink-0 place-items-center rounded-full bg-paper text-xl transition-colors group-hover:bg-ink group-hover:text-white"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-paper text-xl transition-colors group-hover:bg-accent group-hover:text-white"
             >
               →
             </span>

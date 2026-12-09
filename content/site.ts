@@ -33,6 +33,8 @@ export type Project = {
   /** Results: shipped, in use, numbers. Leave empty until confirmed. */
   outcome: string;
   links: { label: string; href: string }[];
+  /** Optional small link, for example a team profile on the client's site. */
+  profile?: { label: string; href: string };
 };
 
 export const site = {
@@ -46,7 +48,9 @@ export const site = {
   /** Contact address shown in the footer. Left blank until you choose one. */
   email: "",
   github: "https://github.com/spencergoldberg1",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/spencermgoldberg/",
+  /** Headshot shown in the home intro. Import it at the top of this file; leave undefined to hide. */
+  photo: undefined as Shot | undefined,
   /** Put the file in /public and set this to "/resume.pdf". */
   resume: "",
 };
@@ -141,6 +145,7 @@ export const projects: Project[] = [
         href: "https://appexchange.salesforce.com/appxListingDetail?listingId=ee4c011b-7a5b-4a50-91fb-f28049390858",
       },
     ],
+    profile: { label: "My profile on web3enabler.com", href: "https://web3enabler.com/team/spencer-goldberg/" },
   },
 ];
 
