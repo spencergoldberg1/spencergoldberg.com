@@ -173,6 +173,25 @@ export const projects: Project[] = [
     ],
     profile: { label: "My profile on web3enabler.com", href: "https://web3enabler.com/team/spencer-goldberg/" },
   },
+  {
+    slug: "ticketplayground",
+    name: "TicketPlayground",
+    client: "TicketPlayground",
+    summary: "An iOS and Android app for finding events and the people to go with",
+    role: "Technical lead",
+    platform: "iOS and Android",
+    stack: ["Flutter", "Google Cloud", "AWS"],
+    gallery: [],
+    problem:
+      "TicketPlayground is an event ticket app that helps people find events and connect with others who want to go to them. It is one Flutter codebase that ships to both iOS and Android.",
+    work: [
+      "Led the cloud and backend integrations behind the app.",
+      "Set up and deployed the infrastructure on Google Cloud and AWS.",
+      "Set up the App Store and Google Play builds for the cross-platform app.",
+    ],
+    outcome: "Coming soon on iOS and Android.",
+    links: [{ label: "Visit ticketplayground.com", href: "https://ticketplayground.com" }],
+  },
 ];
 
 /** Other projects, shown as a short list without their own page. */
@@ -182,12 +201,6 @@ export const more = [
     summary: "Studio website with its own content admin. Two Next.js applications in one repository, each deployed to Vercel from GitHub Actions.",
     meta: "Founder and lead engineer",
     href: "https://devconex.com",
-  },
-  {
-    name: "Event ticket marketplace",
-    summary: "iOS and Android marketplace. Stripe confirms payment by webhook before the backend buys inventory, and all pricing is calculated server-side.",
-    meta: "Technical lead, in development",
-    href: "",
   },
 ];
 

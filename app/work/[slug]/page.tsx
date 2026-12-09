@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           ← All work
         </Link>
         <p className="mt-10 text-sm text-muted">{p.platform}</p>
-        <h1 className="mt-2 text-[clamp(2.75rem,6.5vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">{p.name}</h1>
+        <h1 className="mt-2 text-[clamp(2.25rem,9vw,5rem)] font-semibold leading-[0.95] [overflow-wrap:anywhere] tracking-[-0.045em]">{p.name}</h1>
         <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-muted">{p.summary}</p>
       </Masthead>
 
