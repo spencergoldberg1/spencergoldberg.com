@@ -12,10 +12,12 @@ import jbServices from "@/public/work/jb-services.webp";
 import jbMobile from "@/public/work/jb-mobile.webp";
 import jbMemberships from "@/public/work/jb-memberships.webp";
 import me from "@/public/me.jpg";
+import w3eCover from "@/public/work/w3e-cover.webp";
 import w3eBridge from "@/public/work/w3e-bridge.webp";
 import w3eTransaction from "@/public/work/w3e-transaction.webp";
 
-export type Shot = { src: StaticImageData; alt: string };
+/** position: optional CSS object-position, for images whose subject is off-centre. */
+export type Shot = { src: StaticImageData; alt: string; position?: string };
 
 export type Project = {
   slug: string;
@@ -132,13 +134,19 @@ export const projects: Project[] = [
     platform: "Salesforce",
     stack: ["Node.js", "Lightning Web Components", "Apex", "Salesforce Flow"],
     cover: {
-      src: w3eBridge,
-      alt: "Salesforce screen for creating Bridge liquidation addresses, with EURC, PYUSD and USDC selected on Solana and ACH as the payment method",
+      src: w3eCover,
+      alt: "Native Web3 Wallets: a Salesforce wallet showing a 500 USDC balance, used to on-ramp and manage stablecoins in Salesforce",
+      position: "30% 50%",
     },
     gallery: [
       {
+        src: w3eBridge,
+        alt: "Salesforce screen for creating Bridge liquidation addresses, with EURC, PYUSD and USDC selected on Solana and ACH as the payment method",
+      },
+      {
         src: w3eTransaction,
         alt: "Outbound USDC transaction record in the Web3 Enabler Salesforce app, pending approval",
+        position: "0% 50%",
       },
     ],
     problem:

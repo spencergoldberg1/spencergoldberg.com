@@ -75,6 +75,7 @@ export default function Home() {
                       <Image
                         src={p.cover.src}
                         alt={p.cover.alt}
+                        style={{ objectPosition: p.cover.position }}
                         placeholder="blur"
                         priority={i === 0}
                         sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 92vw"
