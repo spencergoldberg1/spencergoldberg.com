@@ -27,6 +27,10 @@ import esHow1 from "@/public/work/es-how-1.webp";
 import esHow2 from "@/public/work/es-how-2.webp";
 import esHow3 from "@/public/work/es-how-3.webp";
 import esHow4 from "@/public/work/es-how-4.webp";
+import htCover from "@/public/work/ht-cover.webp";
+import htTickets from "@/public/work/ht-tickets.webp";
+import htChat from "@/public/work/ht-chat.webp";
+import htSchedule from "@/public/work/ht-schedule.webp";
 
 /** position: optional CSS object-position, for images whose subject is off-centre. */
 export type Shot = { src: StaticImageData; alt: string; position?: string };
@@ -289,7 +293,24 @@ export const projects: Project[] = [
     role: "Founder and lead engineer",
     platform: "iOS",
     stack: ["SwiftUI", "Swift", "Firebase", "Cloud Functions", "Node.js"],
-    gallery: [],
+    cover: {
+      src: htCover,
+      alt: "HoloTask on three iPhones: the workspace home, a project's ticket list and the Tasks and Meets timeline",
+    },
+    gallery: [
+      {
+        src: htTickets,
+        alt: "HoloTask project screen with tickets filtered by status, next to a ticket with its assignee, due date and subtasks",
+      },
+      {
+        src: htChat,
+        alt: "HoloTask messages with team channels and direct messages, next to a channel with a photo, a thread and a shared file",
+      },
+      {
+        src: htSchedule,
+        alt: "HoloTask Tasks and Meets timeline with tickets and meetings for the day, next to the workspace home",
+      },
+    ],
     problem:
       "Small teams often split their work across a task tracker, a chat app and a calendar. HoloTask put them in one iOS app. A team shares a workspace, organizes work into projects and tickets, talks in channels and direct messages, and schedules meetings next to the work they are about.",
     work: [
