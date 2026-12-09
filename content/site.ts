@@ -320,7 +320,6 @@ export const projects: Project[] = [
       "Built the Firebase backend: sign-in with Apple, Google and email, Firestore, Storage, Cloud Functions and push notifications.",
       "Built workspace invites by secure link, email and phone contacts, with membership changes handled only on the server.",
       "Wrote membership-based security rules with automated tests, and set up local development on the Firebase emulators with demo data.",
-      "Created a design system of color, type, spacing and button tokens, and used it to redesign the app.",
     ],
     outcome: "Released on the App Store. The app is no longer available.",
     links: [],
