@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Masthead } from "@/components/chrome";
+import { Carousel } from "@/components/gallery";
 import { getProject, projects } from "@/content/site";
 
 /**
@@ -126,7 +127,9 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </aside>
         </div>
 
-        {p.gallery.length > 0 && (
+        {p.gallery.length > 2 && <Carousel shots={p.gallery} />}
+
+        {p.gallery.length > 0 && p.gallery.length <= 2 && (
           <section aria-label="More screens" className={`mt-16 grid gap-6 md:mt-24 ${p.gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
             {p.gallery.map((g) => (
               <figure key={g.alt} className="overflow-hidden rounded-[1.25rem] bg-panel">
