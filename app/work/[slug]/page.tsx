@@ -128,23 +128,21 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </aside>
         </div>
 
-        {p.gallery.length > 2 && <Carousel shots={p.gallery} />}
+        {p.gallery.length > 1 && <Carousel shots={p.gallery} />}
 
-        {p.gallery.length > 0 && p.gallery.length <= 2 && (
-          <section aria-label="More screens" className={`mt-16 grid gap-6 md:mt-24 ${p.gallery.length > 1 ? "md:grid-cols-2" : ""}`}>
-            {p.gallery.map((g) => (
-              <figure key={g.alt} className="overflow-hidden rounded-[1.25rem] bg-panel">
-                <Image
-                  src={g.src}
-                  alt={g.alt}
-                        style={{ objectPosition: g.position }}
-                  placeholder="blur"
-                  quality={90}
-                  sizes={p.gallery.length > 1 ? "(min-width: 1152px) 524px, (min-width: 768px) 46vw, 92vw" : "(min-width: 1152px) 1072px, 92vw"}
-                  className={`w-full object-cover ${p.gallery.length > 1 ? "aspect-[5/4]" : "aspect-[16/9]"}`}
-                />
-              </figure>
-            ))}
+        {p.gallery.length === 1 && (
+          <section aria-label="More screens" className="mt-16 md:mt-24">
+            <figure className="overflow-hidden rounded-[1.25rem] bg-panel">
+              <Image
+                src={p.gallery[0].src}
+                alt={p.gallery[0].alt}
+                style={{ objectPosition: p.gallery[0].position }}
+                placeholder="blur"
+                quality={90}
+                sizes="(min-width: 1152px) 1072px, 92vw"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </figure>
           </section>
         )}
 
