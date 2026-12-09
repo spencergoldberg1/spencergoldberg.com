@@ -17,6 +17,13 @@ import tp2 from "@/public/work/tp-2.webp";
 import w3eCover from "@/public/work/w3e-cover.webp";
 import w3eBridge from "@/public/work/w3e-bridge.webp";
 import w3eTransaction from "@/public/work/w3e-transaction.webp";
+import w3ePaylink from "@/public/work/w3e-paylink.webp";
+import w3eRequest from "@/public/work/w3e-request.webp";
+import w3eInbound from "@/public/work/w3e-inbound.webp";
+import w3eTokens from "@/public/work/w3e-tokens.webp";
+import w3eConnect from "@/public/work/w3e-connect.webp";
+import w3eBtc from "@/public/work/w3e-btc.webp";
+import w3eHoldings from "@/public/work/w3e-holdings.webp";
 import esCover from "@/public/work/es-cover.webp";
 import esDashboard from "@/public/work/es-dashboard.webp";
 import esMatch from "@/public/work/es-match.webp";
@@ -161,15 +168,15 @@ export const projects: Project[] = [
       position: "30% 50%",
     },
     gallery: [
-      {
-        src: w3eBridge,
-        alt: "Salesforce screen for creating Bridge liquidation addresses, with EURC, PYUSD and USDC selected on Solana and ACH as the payment method",
-      },
-      {
-        src: w3eTransaction,
-        alt: "Outbound USDC transaction record in the Web3 Enabler Salesforce app, pending approval",
-        position: "0% 50%",
-      },
+      { src: w3ePaylink, alt: "Web3 Enabler payment page where a customer picks an asset and pays a 10 BTC request" },
+      { src: w3eRequest, alt: "New Web3 Payment form in Salesforce with the requested amount, asset token and authorized company wallets" },
+      { src: w3eInbound, alt: "Inbound Ethereum transaction record in Salesforce with its hash, block, addresses and amounts" },
+      { src: w3eTransaction, alt: "Outbound USDC transaction record in the Web3 Enabler Salesforce app, pending approval" },
+      { src: w3eBridge, alt: "Salesforce screen for creating Bridge liquidation addresses, with EURC, PYUSD and USDC selected on Solana and ACH as the payment method" },
+      { src: w3eTokens, alt: "Asset Tokens list in Salesforce with 22 tokens and their conversion rates" },
+      { src: w3eConnect, alt: "Digital Asset Wallet screen for connecting an Ethereum or Base wallet, or entering its address" },
+      { src: w3eBtc, alt: "Bitcoin org wallet record with its master public key, derived addresses and an inbound transaction" },
+      { src: w3eHoldings, alt: "Financial Services Cloud account showing a client's digital asset holdings with quantity, price and market value" },
     ],
     problem:
       "Web3 Enabler makes Salesforce apps for blockchain payments and digital assets, sold on the Salesforce AppExchange. The core app lets a business send a customer a link or QR code to pay in stablecoins or crypto, then tracks each payment in Salesforce. A companion wallet app lets financial advisors see a client's digital asset holdings next to their traditional investments.",
