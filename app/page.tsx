@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Masthead, SocialLinks } from "@/components/chrome";
-import { more, projects, site } from "@/content/site";
+import { projects, site } from "@/content/site";
 
 const [first, ...rest] = site.name.split(" ");
 
@@ -109,43 +109,6 @@ export default function Home() {
             ))}
           </ul>
         </section>
-
-        {more.length > 0 && (
-          <section aria-labelledby="more-h" className="pt-20 md:pt-28">
-            <h2 id="more-h" className="text-[clamp(1.5rem,2.6vw,2rem)] font-semibold tracking-[-0.03em]">
-              More projects
-            </h2>
-            <ul className="mt-6 grid gap-4 md:grid-cols-3">
-              {more.map((m) => {
-                const body = (
-                  <>
-                    <div className="flex items-start justify-between gap-4">
-                      <h3 className="text-lg font-medium tracking-tight">{m.name}</h3>
-                      {m.href && (
-                        <span aria-hidden className="text-muted transition-colors group-hover:text-ink">
-                          ↗
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-1 text-sm text-muted">{m.meta}</p>
-                    <p className="mt-5 text-[0.95rem] leading-relaxed text-muted">{m.summary}</p>
-                  </>
-                );
-                return (
-                  <li key={m.name} className="rounded-[1.25rem] bg-band">
-                    {m.href ? (
-                      <a href={m.href} className="group block h-full p-6">
-                        {body}
-                      </a>
-                    ) : (
-                      <div className="h-full p-6">{body}</div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
       </div>
     </>
   );

@@ -183,23 +183,23 @@ export const projects: Project[] = [
     slug: "ticketplayground",
     name: "TicketPlayground",
     client: "TicketPlayground",
-    summary: "An iOS and Android app for finding events and meeting people to go with",
+    summary: "An iOS and Android app for finding and buying event tickets, and matching with people to go together",
     role: "Technical lead",
     platform: "iOS and Android",
     stack: [],
     team: "DevConex",
     cover: {
       src: tpCover,
-      alt: "Three TicketPlayground screens: event details, the home feed of nearby events, and a booking confirmation with a QR ticket",
+      alt: "Three TicketPlayground screens: event details with ticket booking, the home feed of nearby events, and a booking confirmation with a QR ticket",
     },
     gallery: [
       {
         src: tp2,
-        alt: "TicketPlayground screens for matching with other people going to events: a match, a profile card, and a chat",
+        alt: "TicketPlayground screens: browsing events to explore, matching partners nearby, and a chat planning to go to a show together",
       },
     ],
     problem:
-      "TicketPlayground helps people find events near them and meet others who want to go, so nobody has to go solo. It is one app for both iPhone and Android, coming soon.",
+      "TicketPlayground brings exploring events and buying tickets together with finding people to go with. You can browse what is on near you, book tickets in the app, and match with others heading to the same event, so nobody has to go solo. It is one app for both iPhone and Android, coming soon.",
     work: [
       "Led the technical side of the project as part of the DevConex team.",
       "Owned the cloud setup and the backend integrations the app runs on.",
@@ -207,16 +207,6 @@ export const projects: Project[] = [
     ],
     outcome: "Coming soon on iOS and Android.",
     links: [{ label: "Visit ticketplayground.com", href: "https://ticketplayground.com" }],
-  },
-];
-
-/** Other projects, shown as a short list without their own page. */
-export const more = [
-  {
-    name: "DevConex",
-    summary: "Studio website with its own content admin. Two Next.js applications in one repository, each deployed to Vercel from GitHub Actions.",
-    meta: "Founder and lead engineer",
-    href: "https://devconex.com",
   },
 ];
 
