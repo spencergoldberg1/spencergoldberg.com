@@ -97,6 +97,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             <dl>
               <Detail label="Client">{p.client}</Detail>
               <Detail label="My role">{p.role}</Detail>
+              {p.team && <Detail label="Team">{p.team}</Detail>}
               <Detail label="Platform">{p.platform}</Detail>
               {p.stack.length > 0 && <Detail label="Technologies">{p.stack.join(", ")}</Detail>}
             </dl>

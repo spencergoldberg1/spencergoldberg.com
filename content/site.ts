@@ -12,6 +12,8 @@ import jbServices from "@/public/work/jb-services.webp";
 import jbMobile from "@/public/work/jb-mobile.webp";
 import jbMemberships from "@/public/work/jb-memberships.webp";
 import me from "@/public/me.jpg";
+import tpCover from "@/public/work/tp-cover.webp";
+import tp2 from "@/public/work/tp-2.webp";
 import w3eCover from "@/public/work/w3e-cover.webp";
 import w3eBridge from "@/public/work/w3e-bridge.webp";
 import w3eTransaction from "@/public/work/w3e-transaction.webp";
@@ -38,6 +40,8 @@ export type Project = {
   /** Results: shipped, in use, numbers. Leave empty until confirmed. */
   outcome: string;
   links: { label: string; href: string }[];
+  /** The team the project was built with, if any. */
+  team?: string;
   /** Optional small link, for example a team profile on the client's site. */
   profile?: { label: string; href: string };
 };
@@ -94,6 +98,7 @@ export const projects: Project[] = [
       { label: "Perfecti Guest on the App Store", href: "https://apps.apple.com/us/app/perfecti-guest/id6462482435" },
       { label: "Perfecti Server on the App Store", href: "https://apps.apple.com/us/app/perfecti-server/id6466302265" },
     ],
+    team: "DevConex",
     profile: { label: "More on this project at devconex.com", href: "https://devconex.com/projects/perfecti" },
   },
   {
@@ -125,6 +130,7 @@ export const projects: Project[] = [
     ],
     outcome: "Live at jbhomewatch.com.",
     links: [{ label: "Visit jbhomewatch.com", href: "https://jbhomewatch.com" }],
+    team: "DevConex",
     profile: { label: "More on this project at devconex.com", href: "https://devconex.com/projects/jb-home-watch" },
   },
   {
@@ -177,17 +183,27 @@ export const projects: Project[] = [
     slug: "ticketplayground",
     name: "TicketPlayground",
     client: "TicketPlayground",
-    summary: "An iOS and Android app for finding events and the people to go with",
+    summary: "An iOS and Android app for finding events and meeting people to go with",
     role: "Technical lead",
     platform: "iOS and Android",
-    stack: ["Flutter", "Google Cloud", "AWS"],
-    gallery: [],
+    stack: [],
+    team: "DevConex",
+    cover: {
+      src: tpCover,
+      alt: "Three TicketPlayground screens: event details, the home feed of nearby events, and a booking confirmation with a QR ticket",
+    },
+    gallery: [
+      {
+        src: tp2,
+        alt: "TicketPlayground screens for matching with other people going to events: a match, a profile card, and a chat",
+      },
+    ],
     problem:
-      "TicketPlayground is an event ticket app that helps people find events and connect with others who want to go to them. It is one Flutter codebase that ships to both iOS and Android.",
+      "TicketPlayground helps people find events near them and meet others who want to go, so nobody has to go solo. It is one app for both iPhone and Android, coming soon.",
     work: [
-      "Led the cloud and backend integrations behind the app.",
-      "Set up and deployed the infrastructure on Google Cloud and AWS.",
-      "Set up the App Store and Google Play builds for the cross-platform app.",
+      "Led the technical side of the project as part of the DevConex team.",
+      "Owned the cloud setup and the backend integrations the app runs on.",
+      "Handled deployments and prepared the App Store and Google Play releases for one cross-platform app.",
     ],
     outcome: "Coming soon on iOS and Android.",
     links: [{ label: "Visit ticketplayground.com", href: "https://ticketplayground.com" }],
