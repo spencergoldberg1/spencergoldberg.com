@@ -85,7 +85,11 @@ export const projects: Project[] = [
       "Each restaurant can turn tipping on or off to match its own policy.",
     ],
     outcome: "Both apps are live on the App Store as free downloads.",
-    links: [{ label: "perfecti.com", href: "https://perfecti.com" }],
+    links: [
+      { label: "Visit perfecti.com", href: "https://perfecti.com" },
+      { label: "Perfecti Guest on the App Store", href: "https://apps.apple.com/us/app/perfecti-guest/id6462482435" },
+      { label: "Perfecti Server on the App Store", href: "https://apps.apple.com/us/app/perfecti-server/id6466302265" },
+    ],
   },
   {
     slug: "jb-home-watch",
@@ -115,7 +119,7 @@ export const projects: Project[] = [
       "Tracked every round of client feedback in one numbered change log, so each revision traces back to a request.",
     ],
     outcome: "Live at jbhomewatch.com.",
-    links: [{ label: "jbhomewatch.com", href: "https://jbhomewatch.com" }],
+    links: [{ label: "Visit jbhomewatch.com", href: "https://jbhomewatch.com" }],
   },
   {
     slug: "web3-enabler",
@@ -140,9 +144,9 @@ export const projects: Project[] = [
     ],
     outcome: "The apps are published on the Salesforce AppExchange.",
     links: [
-      { label: "web3enabler.com", href: "https://web3enabler.com" },
+      { label: "Visit web3enabler.com", href: "https://web3enabler.com" },
       {
-        label: "the AppExchange listing",
+        label: "View on the Salesforce AppExchange",
         href: "https://appexchange.salesforce.com/appxListingDetail?listingId=ee4c011b-7a5b-4a50-91fb-f28049390858",
       },
     ],

@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                     href={l.href}
                     className="rounded-full bg-accent px-4 py-2.5 text-center text-sm font-medium text-white transition-opacity hover:opacity-90"
                   >
-                    Visit {l.label} ↗
+                    {l.label} ↗
                   </a>
                 ))}
               </div>
