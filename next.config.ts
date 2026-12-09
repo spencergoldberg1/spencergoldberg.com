@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  images: {
+    // 90 keeps small UI text in product screenshots crisp.
+    qualities: [75, 90],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

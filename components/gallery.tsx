@@ -68,6 +68,7 @@ export function Carousel({ shots }: { shots: Shot[] }) {
               alt={g.alt}
               style={{ objectPosition: g.position }}
               placeholder="blur"
+              quality={90}
               sizes="(min-width: 1152px) 524px, (min-width: 768px) 46vw, 88vw"
               className="aspect-[4/3] w-full object-cover"
             />

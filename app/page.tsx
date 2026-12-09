@@ -34,6 +34,7 @@ export default function Home() {
                   src={site.photo.src}
                   alt={site.photo.alt}
                   placeholder="blur"
+              quality={90}
                   priority
                   sizes="(min-width: 1152px) 240px, (min-width: 768px) 22vw, 256px"
                   className="aspect-[4/5] w-full object-cover"
@@ -77,6 +78,7 @@ export default function Home() {
                         alt={p.cover.alt}
                         style={{ objectPosition: p.cover.position }}
                         placeholder="blur"
+              quality={90}
                         priority={i === 0}
                         sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 92vw"
                         className="aspect-[5/4] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
