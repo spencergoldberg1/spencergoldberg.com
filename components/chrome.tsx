@@ -1,16 +1,48 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 
+const initials = site.name
+  .split(" ")
+  .map((w) => w[0])
+  .join("");
+
 export function Header() {
   return (
-    <header className="mx-auto flex w-full max-w-[84rem] items-baseline justify-between px-5 py-6 md:px-10">
-      <Link href="/" className="whitespace-nowrap text-lg font-bold tracking-tight">
-        {site.name}
-      </Link>
-      <nav aria-label="Main" className="no-print flex gap-5 text-[0.95rem] text-muted sm:gap-8">
-        <Link href="/#work" className="hover:text-ink">Work</Link>
-        <Link href="/#contact" className="hover:text-ink">Contact</Link>
-      </nav>
+    <header className="sticky top-0 z-20 border-b border-line bg-paper/85 backdrop-blur-md print:static">
+      <div className="mx-auto flex w-full max-w-[72rem] items-center justify-between gap-4 px-5 py-3.5 md:px-10">
+        <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label={`${site.name}, home`}>
+          <span
+            aria-hidden
+            className="grid size-9 shrink-0 place-items-center rounded-lg bg-ink text-[0.8rem] font-extrabold tracking-tight text-white transition-colors group-hover:bg-accent"
+          >
+            {initials}
+          </span>
+          <span className="min-w-0 leading-tight">
+            <span className="block whitespace-nowrap font-bold tracking-tight">{site.name}</span>
+            <span className="block truncate text-sm text-muted">{site.title}</span>
+          </span>
+        </Link>
+
+        <nav aria-label="Main" className="no-print flex items-center gap-5 text-[0.95rem] text-muted md:gap-7">
+          <Link href="/#work" className="hidden hover:text-ink sm:inline">
+            Work
+          </Link>
+          <Link href="/#capabilities" className="hidden hover:text-ink md:inline">
+            Capabilities
+          </Link>
+          {site.github && (
+            <a href={site.github} className="hidden hover:text-ink md:inline">
+              GitHub
+            </a>
+          )}
+          <Link
+            href="/#contact"
+            className="whitespace-nowrap rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent"
+          >
+            Get in touch
+          </Link>
+        </nav>
+      </div>
     </header>
   );
 }
@@ -32,9 +64,9 @@ export function Contact() {
     { label: "Resume (PDF)", href: site.resume },
   ].filter((l) => l.href);
   return (
-    <footer id="contact" className="mt-32 bg-ink text-white">
-      <div className="mx-auto max-w-[84rem] px-5 py-24 md:px-10">
-        <h2 className="max-w-[16ch] text-[clamp(2.25rem,6vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.03em]">
+    <footer id="contact" className="mt-32 scroll-mt-16 bg-ink text-white">
+      <div className="mx-auto max-w-[72rem] px-5 py-24 md:px-10">
+        <h2 className="max-w-[18ch] text-[clamp(2rem,4.6vw,3.6rem)] font-extrabold leading-[0.98] tracking-[-0.03em]">
           Have something that needs building?
         </h2>
         <div className="mt-12 flex flex-wrap items-baseline gap-x-10 gap-y-3 text-lg">
